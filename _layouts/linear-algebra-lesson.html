@@ -1261,6 +1261,46 @@
 
     </aside>
 
+    <script>
+      (function () {
+        var sidebar = document.getElementById("courseSidebar");
+        if (!sidebar) return;
+
+        var storageKey = "la-sidebar-scroll";
+        var savedScroll = null;
+
+        try {
+          var raw = sessionStorage.getItem(storageKey);
+          if (raw !== null) {
+            var parsed = parseFloat(raw);
+            if (!isNaN(parsed) && parsed >= 0) {
+              savedScroll = parsed;
+            }
+          }
+        } catch (e) {}
+
+        if (savedScroll !== null) {
+          sidebar.scrollTop = savedScroll;
+        }
+
+        var active = sidebar.querySelector(".lesson-link.active");
+        if (active && sidebar.clientHeight > 0) {
+          var sidebarRect = sidebar.getBoundingClientRect();
+          var activeRect = active.getBoundingClientRect();
+          var topDiff = activeRect.top - sidebarRect.top;
+          var bottomDiff = activeRect.bottom - sidebarRect.bottom;
+
+          if (savedScroll === null) {
+            sidebar.scrollTop += topDiff - (sidebar.clientHeight / 2) + (activeRect.height / 2);
+          } else if (topDiff < 0) {
+            sidebar.scrollTop += topDiff - 12;
+          } else if (bottomDiff > 0) {
+            sidebar.scrollTop += bottomDiff + 12;
+          }
+        }
+      })();
+    </script>
+
 
     <!-- =================================================
          MAIN
@@ -1605,33 +1645,40 @@
 
 
     /* =================================================
-       MOBILE SIDEBAR CLOSE
+       SIDEBAR SCROLL PERSISTENCE & MOBILE CLOSE
        ================================================= */
 
-    document
-      .querySelectorAll(
-        ".lesson-link"
-      )
-      .forEach(
-        function(link) {
+    (function () {
+      var sidebar = document.getElementById("courseSidebar");
+      if (!sidebar) return;
 
-          link.addEventListener(
-            "click",
-            function() {
+      var storageKey = "la-sidebar-scroll";
 
-              document
-                .getElementById(
-                  "courseSidebar"
-                )
-                .classList.remove(
-                  "open"
-                );
+      function saveSidebarScroll() {
+        try {
+          sessionStorage.setItem(storageKey, String(sidebar.scrollTop));
+        } catch (e) {}
+      }
 
-            }
-          );
+      sidebar.addEventListener("scroll", saveSidebarScroll, { passive: true });
+      window.addEventListener("pagehide", saveSidebarScroll);
+      window.addEventListener("beforeunload", saveSidebarScroll);
 
-        }
-      );
+      document
+        .querySelectorAll(".lesson-link")
+        .forEach(function (link) {
+          link.addEventListener("click", function () {
+            saveSidebarScroll();
+            sidebar.classList.remove("open");
+          });
+        });
+
+      document
+        .querySelectorAll(".nav-lesson")
+        .forEach(function (link) {
+          link.addEventListener("click", saveSidebarScroll);
+        });
+    })();
 
 
   </script>

@@ -1026,8 +1026,8 @@ permalink: /economics-books-admin/
       queueCat: "all"
     };
 
-    var editingRef = null; // { isNew, catId, index }
-    var quickLinkRef = null; // { catId, index }
+    var editingRef = null; /* { isNew, catId, index } */
+    var quickLinkRef = null; /* { catId, index } */
 
     /* ================= HELPERS ================= */
     function el(id) { return document.getElementById(id); }
@@ -1830,7 +1830,7 @@ permalink: /economics-books-admin/
       toast("Downloaded economics_books.yml", "success");
     });
 
-    // Tabs
+    /* Tabs */
     function switchTab(tabName) {
       filterState.tab = tabName;
       document.querySelectorAll(".tab-btn").forEach(function (b) {
@@ -1845,7 +1845,7 @@ permalink: /economics-books-admin/
       b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
     });
 
-    // Stat shortcuts
+    /* Stat shortcuts */
     el("statTotal").addEventListener("click", function () {
       filterState.missingPdf = false; filterState.hasPdf = false; filterState.avail = "all";
       el("adminAvail").value = "all"; syncChips(); switchTab("curated"); renderCuratedTable();
@@ -1869,7 +1869,7 @@ permalink: /economics-books-admin/
       el("chipHasPdf").classList.toggle("active-green", filterState.hasPdf);
     }
 
-    // Filters
+    /* Filters */
     el("adminSearch").addEventListener("input", function () { filterState.q = this.value; renderCuratedTable(); });
     el("adminCat").addEventListener("change", function () { filterState.cat = this.value; renderCuratedTable(); });
     el("adminLevel").addEventListener("change", function () { filterState.level = this.value; renderCuratedTable(); });
@@ -1902,7 +1902,7 @@ permalink: /economics-books-admin/
     el("btnAddLinkRow").addEventListener("click", function () { addLinkEditorRow({ label: "", url: "", style: "primary" }); });
     el("btnSaveBook").addEventListener("click", saveBookModal);
 
-    // Quick Link presets & save
+    /* Quick Link presets & save */
     document.querySelectorAll("[data-ql-preset]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var parts = btn.getAttribute("data-ql-preset").split("|");
@@ -1919,7 +1919,7 @@ permalink: /economics-books-admin/
     });
     el("btnSaveQuickLink").addEventListener("click", saveQuickLink);
 
-    // Delegated table actions (Curated)
+    /* Delegated table actions (Curated) */
     el("curatedTbody").addEventListener("click", function (e) {
       var t = e.target.closest("button");
       if (!t) return;
@@ -1976,7 +1976,7 @@ permalink: /economics-books-admin/
       }
     });
 
-    // Delegated table actions (Queue)
+    /* Delegated table actions (Queue) */
     el("queueTbody").addEventListener("click", function (e) {
       var t = e.target.closest("button");
       if (!t) return;
@@ -2016,7 +2016,7 @@ permalink: /economics-books-admin/
       }
     });
 
-    // YAML tab actions
+    /* YAML tab actions */
     el("yamlPreviewSelect").addEventListener("change", renderYamlPreview);
     el("btnCopyYaml").addEventListener("click", function () {
       var text = toYaml(curatedData);
@@ -2065,7 +2065,7 @@ permalink: /economics-books-admin/
       this.value = "";
     });
 
-    // Global shortcuts & unload protection
+    /* Global shortcuts & unload protection */
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         document.querySelectorAll(".modal-backdrop.open").forEach(function (m) { m.classList.remove("open"); });

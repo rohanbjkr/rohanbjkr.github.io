@@ -602,6 +602,7 @@ permalink: /banking-prep-admin/
           <option value="Act / Law / Directive">Act / Law / Directive</option>
           <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
           <option value="Blog Post / Author">Blog Post / Author</option>
+          <option value="Video / YouTube">Video / YouTube</option>
           <option value="Research Article">Research Article</option>
           <option value="Working Paper">Working Paper</option>
           <option value="Free PDF / Open Book">Free PDF / Open Book</option>
@@ -614,6 +615,7 @@ permalink: /banking-prep-admin/
         <button type="button" class="chip" id="chipVerifiedOnly">✓ Verified Only</button>
         <button type="button" class="chip" id="chipPendingOnly">Pending Review Only</button>
         <button type="button" class="chip" id="chipByRohan">By Rohan Byanjankar</button>
+        <button type="button" class="chip" id="chipBySiddha">By Siddha Raj Bhatta</button>
         <button type="button" class="btn btn-ghost btn-sm" id="btnClearFilters">Reset Filters</button>
         <span style="flex:1;"></span>
         <span id="visibleSummary" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
@@ -810,6 +812,7 @@ permalink: /banking-prep-admin/
               <option value="Act / Law / Directive">Act / Law / Directive</option>
               <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
               <option value="Blog Post / Author">Blog Post / Author</option>
+              <option value="Video / YouTube">Video / YouTube</option>
               <option value="Research Article">Research Article</option>
               <option value="Working Paper">Working Paper</option>
               <option value="Free PDF / Open Book">Free PDF / Open Book</option>
@@ -1672,6 +1675,11 @@ permalink: /banking-prep-admin/
     el("chipByRohan").addEventListener("click", function () {
       filterState.q = "Rohan Byanjankar";
       el("adminSearch").value = "Rohan Byanjankar";
+      renderTable();
+    });
+    el("chipBySiddha").addEventListener("click", function () {
+      filterState.q = "Siddha Raj Bhatta";
+      el("adminSearch").value = "Siddha Raj Bhatta";
       renderTable();
     });
     el("btnClearFilters").addEventListener("click", function () {

@@ -1,0 +1,47 @@
+name: Auto-Update Economics Books
+
+on:
+  schedule:
+    # Runs every Sunday at 03:00 UTC (08:45 AM Nepal Time)
+    - cron: '0 3 * * 0'
+  workflow_dispatch: # Allows manual runs from the GitHub Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-books:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --quiet pyyaml
+
+      - name: Discover new open-access economics books & PDFs
+        run: python3 scripts/update_economics_books.py
+
+      - name: Commit and push updates to master
+        run: |
+          if [ ! -f _data/economics_books_new.yml ]; then
+            echo "No data file generated."
+            exit 0
+          fi
+          if git diff --quiet _data/economics_books_new.yml && ! git ls-files --others --exclude-standard | grep -q '_data/economics_books_new.yml'; then
+            echo "No new open-access books found. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/economics_books_new.yml
+          git commit -m "chore: auto-update open-access economics books ($(date -u +%Y-%m-%d))"
+          git push origin HEAD:master

@@ -430,6 +430,7 @@ layout: default
 .bp-type-research { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
 .bp-type-wp       { background: #f0f9ff; color: #075985; border: 1px solid #bae6fd; }
 .bp-type-book     { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+.bp-type-video    { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
 
 /* Level badges */
 .bp-level-beginner   { background: #dcfce7; color: #166534; }
@@ -659,6 +660,7 @@ layout: default
 {% assign free_items = 0 %}
 {% assign verified_items = 0 %}
 {% assign blog_items = 0 %}
+{% assign video_items = 0 %}
 {% assign research_items = 0 %}
 {% for cat in site.data.banking_prep.categories %}
   {% for item in cat.items %}
@@ -671,6 +673,9 @@ layout: default
     {% endif %}
     {% if item.type == "Blog Post / Author" %}
       {% assign blog_items = blog_items | plus: 1 %}
+    {% endif %}
+    {% if item.type == "Video / YouTube" %}
+      {% assign video_items = video_items | plus: 1 %}
     {% endif %}
     {% if item.type == "Research Article" or item.type == "Working Paper" %}
       {% assign research_items = research_items | plus: 1 %}
@@ -689,6 +694,7 @@ layout: default
     <div class="bp-stat"><strong>{{ free_items }}</strong> Free Online</div>
     <div class="bp-stat"><strong>{{ research_items }}</strong> Papers &amp; Working Papers</div>
     <div class="bp-stat"><strong>{{ blog_items }}</strong> Blogs &amp; Authors</div>
+    <div class="bp-stat"><strong>{{ video_items }}</strong> YouTube &amp; Videos</div>
     <div class="bp-stat bp-stat-verified"><strong>✓ {{ verified_items }}</strong> Verified by Rohan</div>
   </div>
 
@@ -722,6 +728,7 @@ layout: default
         <option value="Act / Law / Directive">Act / Law / Directive</option>
         <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
         <option value="Blog Post / Author">Blog Post / Author</option>
+        <option value="Video / YouTube">Video / YouTube</option>
         <option value="Research Article">Research Article</option>
         <option value="Working Paper">Working Paper</option>
         <option value="Free PDF / Open Book">Free PDF / Open Book</option>
@@ -751,10 +758,10 @@ layout: default
         ✓ Verified by Rohan only ({{ verified_items }})
       </button>
       <span class="bp-sublabel">Quick Filter:</span>
+      <button type="button" class="bp-quick-author" data-quick-query="Siddha Raj Bhatta">By Siddha Raj Bhatta</button>
       <button type="button" class="bp-quick-author" data-quick-query="Rohan Byanjankar">By Rohan Byanjankar</button>
+      <button type="button" class="bp-quick-author" data-quick-query="Chandan Sapkota">Chandan Sapkota</button>
       <button type="button" class="bp-quick-author" data-quick-query="Monetary Policy">Monetary Policy</button>
-      <button type="button" class="bp-quick-author" data-quick-query="Remittance">Remittances</button>
-      <button type="button" class="bp-quick-author" data-quick-query="Inflation">Inflation</button>
       <button type="button" class="bp-quick-author" data-quick-query="BAFIA">BAFIA &amp; Acts</button>
     </div>
 
@@ -791,6 +798,8 @@ layout: default
           {% assign type_class = "bp-type-syllabus" %}
         {% elsif item.type == "Blog Post / Author" %}
           {% assign type_class = "bp-type-blog" %}
+        {% elsif item.type == "Video / YouTube" %}
+          {% assign type_class = "bp-type-video" %}
         {% elsif item.type == "Research Article" %}
           {% assign type_class = "bp-type-research" %}
         {% elsif item.type == "Working Paper" %}

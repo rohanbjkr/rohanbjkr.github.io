@@ -569,6 +569,70 @@ layout: default
   margin-top: 18px;
 }
 
+.eb-badge-new {
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.eb-badge-source {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+
+.eb-stat-auto {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+.eb-stat-auto strong {
+  color: #14532d;
+}
+
+.eb-pill-new {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.eb-pill-new:hover {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.eb-pill-new.active {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.eb-new-section {
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 120px);
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  padding: 22px 22px 24px;
+  margin-bottom: 42px;
+}
+
+.eb-new-section .eb-category-header {
+  border-bottom-color: #16a34a;
+}
+
+.eb-new-section .eb-category-title {
+  color: #14532d;
+}
+
+.eb-added-date {
+  font-size: 12px;
+  color: #64748b;
+  margin-left: auto;
+  font-weight: 600;
+}
+
 .eb-hidden {
   display: none !important;
 }
@@ -608,6 +672,11 @@ layout: default
 }
 </style>
 
+{% assign new_items = site.data.economics_books_new.items %}
+{% assign new_count = new_items.size | default: 0 %}
+{% assign last_updated = site.data.economics_books_new.last_updated %}
+{% assign new_window_days = site.data.economics_books_new.new_window_days | default: 60 %}
+
 {% assign total_items = 0 %}
 {% assign free_items = 0 %}
 {% assign slide_items = 0 %}
@@ -626,19 +695,23 @@ layout: default
     {% endif %}
   {% endfor %}
 {% endfor %}
+{% assign grand_total = total_items | plus: new_count %}
+{% assign grand_free = free_items | plus: new_count %}
 
 <div class="econ-books-page">
 
-  <div class="eb-eyebrow">Curated Reading &amp; Slide Library</div>
+  <div class="eb-eyebrow">Curated &amp; Auto-Updated Reading Library</div>
   <h1 class="eb-title">{{ site.data.economics_books.title }}</h1>
   <p class="eb-subtitle">{{ site.data.economics_books.description }}</p>
 
   <div class="eb-stats">
-    <div class="eb-stat"><strong>{{ total_items }}</strong> Resources</div>
-    <div class="eb-stat"><strong>{{ free_items }}</strong> Free &amp; Open Access</div>
+    <div class="eb-stat"><strong>{{ grand_total }}</strong> Total Resources</div>
+    <div class="eb-stat"><strong>{{ grand_free }}</strong> Free &amp; Open Access</div>
     <div class="eb-stat"><strong>{{ slide_items }}</strong> University Slide Decks</div>
     <div class="eb-stat"><strong>{{ book_items }}</strong> Classic Textbooks</div>
-    <div class="eb-stat"><strong>{{ site.data.economics_books.categories.size }}</strong> Fields</div>
+    {% if new_count > 0 %}
+    <div class="eb-stat eb-stat-auto"><strong>+{{ new_count }}</strong> Auto-Discovered OA{% if last_updated %} · Updated {{ last_updated }}{% endif %}</div>
+    {% endif %}
   </div>
 
   <!-- SEARCH & FILTER TOOLBAR -->
@@ -680,8 +753,13 @@ layout: default
 
     <div class="eb-pills" id="ebCategoryPills" role="tablist" aria-label="Filter by economics field">
       <button type="button" class="eb-pill active" data-category="all">
-        All Fields <span class="eb-count">{{ total_items }}</span>
+        All Fields <span class="eb-count">{{ grand_total }}</span>
       </button>
+      {% if new_count > 0 %}
+      <button type="button" class="eb-pill eb-pill-new" data-category="__new__">
+        🆕 New Available <span class="eb-count">{{ new_count }}</span>
+      </button>
+      {% endif %}
       {% for cat in site.data.economics_books.categories %}
       <button type="button" class="eb-pill" data-category="{{ cat.id }}">
         {{ cat.name }} <span class="eb-count">{{ cat.items.size }}</span>
@@ -699,7 +777,7 @@ layout: default
     </div>
 
     <div class="eb-status-bar">
-      <span id="ebResultCount">Showing <strong>{{ total_items }}</strong> of {{ total_items }} resources</span>
+      <span id="ebResultCount">Showing <strong>{{ grand_total }}</strong> of {{ grand_total }} resources</span>
       <button type="button" id="ebResetBtn" class="eb-reset">Reset all filters</button>
     </div>
   </div>
@@ -708,8 +786,84 @@ layout: default
   <div id="ebEmptyState" class="eb-empty">
     <h3>No matching books or slides found</h3>
     <p>Try a different author name, keyword, or clear one of the active filters.</p>
-    <button type="button" class="eb-btn eb-btn-primary" id="ebEmptyResetBtn">Show all {{ total_items }} resources</button>
+    <button type="button" class="eb-btn eb-btn-primary" id="ebEmptyResetBtn">Show all {{ grand_total }} resources</button>
   </div>
+
+  <!-- AUTO-UPDATED NEWLY AVAILABLE OPEN ACCESS SECTION -->
+  {% if new_count > 0 %}
+  <section class="eb-category eb-new-section" data-category-section="__new__" data-new-window-days="{{ new_window_days }}" id="new-available">
+    <div class="eb-category-header">
+      <h2 class="eb-category-title">🆕 Newly Available Open Access PDFs &amp; Books</h2>
+      <span class="eb-category-count" data-section-count="__new__">{{ new_count }} items</span>
+    </div>
+    <p class="eb-category-desc">
+      Automatically checked every week (Sundays, 08:45 AM NPT) via GitHub Actions across Open Textbook Library, arXiv Economics/Finance, and Crossref Creative Commons open-access books. Items added within the last {{ new_window_days }} days are highlighted as <strong>NEW</strong>.
+      {% if last_updated %} Last synced: <strong>{{ last_updated }}</strong>.{% endif %}
+    </p>
+
+    <div class="eb-grid">
+      {% for item in new_items %}
+        {% assign level_class = "eb-badge-level-undergraduate" %}
+        {% if item.level == "Beginner" %}
+          {% assign level_class = "eb-badge-level-beginner" %}
+        {% elsif item.level == "Graduate" %}
+          {% assign level_class = "eb-badge-level-graduate" %}
+        {% elsif item.level == "PhD / Research" %}
+          {% assign level_class = "eb-badge-level-phd" %}
+        {% endif %}
+
+      <article
+        class="eb-card"
+        data-is-new-item="true"
+        data-date-added="{{ item.date_added | escape }}"
+        data-category="{{ item.category | escape }}"
+        data-subtopic="{{ item.subtopic | escape }}"
+        data-level="{{ item.level | escape }}"
+        data-type="Free PDF / Open Textbook"
+        data-availability="free"
+        data-search="{{ item.title | append: ' ' | append: item.authors | append: ' ' | append: item.source | append: ' ' | append: item.institution | append: ' ' | append: item.subtopic | append: ' ' | append: item.category | append: ' ' | append: item.level | append: ' ' | append: item.description | downcase | escape }}">
+
+        <div class="eb-badges">
+          <span class="eb-badge eb-badge-new" data-new-badge>NEW</span>
+          <span class="eb-badge {{ level_class }}">{{ item.level }}</span>
+          {% if item.subtopic %}
+          <span class="eb-badge eb-badge-subtopic">{{ item.subtopic }}</span>
+          {% endif %}
+          <span class="eb-badge eb-badge-source">{{ item.source }}</span>
+          {% if item.date_added %}
+          <span class="eb-added-date">Added {{ item.date_added }}</span>
+          {% endif %}
+        </div>
+
+        <h3 class="eb-card-title">{{ item.title }}</h3>
+        <p class="eb-card-meta">
+          <strong>{{ item.authors }}</strong>
+          {% if item.institution %} · {{ item.institution }}{% endif %}
+          {% if item.year %} ({{ item.year }}){% endif %}
+        </p>
+
+        <p class="eb-card-desc">{{ item.description }}</p>
+
+        <div class="eb-avail is-free">
+          <strong>Free Open Access:</strong>
+          Legally free online{% if item.is_pdf %} (direct PDF){% endif %} — discovered automatically from {{ item.source }}.
+        </div>
+
+        <div class="eb-links">
+          <a href="{{ item.url }}" class="eb-btn eb-btn-primary" target="_blank" rel="noopener noreferrer">
+            {% if item.is_pdf %}Free PDF ↗{% else %}Read Free Online ↗{% endif %}
+          </a>
+          {% if item.page_url and item.page_url != item.url %}
+          <a href="{{ item.page_url }}" class="eb-btn eb-btn-secondary" target="_blank" rel="noopener noreferrer">
+            Details ↗
+          </a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
   <!-- CATEGORIES -->
   {% for cat in site.data.economics_books.categories %}
@@ -857,6 +1011,27 @@ layout: default
 
   var totalCount = cards.length;
 
+  var newSection = document.querySelector("[data-category-section='__new__']");
+  var newWindowDays = newSection
+    ? parseInt(newSection.getAttribute("data-new-window-days") || "60", 10)
+    : 60;
+
+  // Hide NEW badge automatically once an entry is older than newWindowDays
+  (function updateNewBadges() {
+    var nowMs = Date.now();
+    var windowMs = newWindowDays * 24 * 60 * 60 * 1000;
+    cards.forEach(function (card) {
+      if (card.getAttribute("data-is-new-item") !== "true") return;
+      var badge = card.querySelector("[data-new-badge]");
+      var dateStr = card.getAttribute("data-date-added");
+      if (!badge || !dateStr) return;
+      var addedMs = Date.parse(dateStr + "T00:00:00Z");
+      if (!isNaN(addedMs) && nowMs - addedMs > windowMs) {
+        badge.classList.add("eb-hidden");
+      }
+    });
+  })();
+
   function applyFilters() {
     var q = state.query.trim().toLowerCase();
     var terms = q ? q.split(/\s+/).filter(Boolean) : [];
@@ -876,6 +1051,7 @@ layout: default
     var sectionCounts = {};
 
     cards.forEach(function (card) {
+      var isNewItem = card.getAttribute("data-is-new-item") === "true";
       var cat = card.getAttribute("data-category");
       var sub = card.getAttribute("data-subtopic");
       var lvl = card.getAttribute("data-level");
@@ -883,7 +1059,9 @@ layout: default
       var avl = card.getAttribute("data-availability");
       var haystack = card.getAttribute("data-search") || "";
 
-      var matchCat = state.category === "all" || cat === state.category;
+      var matchCat =
+        state.category === "all" ||
+        (state.category === "__new__" ? isNewItem : cat === state.category);
       var matchSub = true;
       if (state.subtopic !== "all") {
         matchSub = cat === "econometrics" && sub === state.subtopic;
@@ -904,7 +1082,8 @@ layout: default
 
       if (show) {
         visibleTotal++;
-        sectionCounts[cat] = (sectionCounts[cat] || 0) + 1;
+        var bucket = isNewItem ? "__new__" : cat;
+        sectionCounts[bucket] = (sectionCounts[bucket] || 0) + 1;
       }
     });
 

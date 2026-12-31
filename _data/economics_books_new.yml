@@ -1,0 +1,478 @@
+last_updated: '2026-12-31'
+new_window_days: 60
+sources:
+- Open Textbook Library (open.umn.edu)
+- arXiv Economics & Quantitative Finance (econ.*, q-fin.GN)
+- Crossref Creative Commons Open-Access Books
+items:
+- title: From Dutch Disease to Energy Transition
+  authors: Noé van Hulst
+  category: macroeconomics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Crossref Open Access
+  institution: Springer Nature Switzerland
+  year: 2027
+  date_added: '2026-12-31'
+  description: Open-access book published by Springer Nature Switzerland (Creative Commons license).
+  url: https://doi.org/10.1007/978-3-032-42403-7
+  page_url: https://doi.org/10.1007/978-3-032-42403-7
+  is_pdf: false
+- title: 'Deep Debiased Machine Learning: Practical Guide and Empirical Applications'
+  authors: Victor Chernozhukov, Chengchun Shi
+  category: econometrics
+  subtopic: Open Access
+  level: PhD / Research
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-12-17'
+  description: Smooth nonlinear functionals of conditional expectations arise throughout empirical economics, including treatment-effect
+    dispersion, proxy-means poverty targeting, consumer welfare, and equilibrium markups. First-order debiased machine learning…
+  url: https://arxiv.org/pdf/2612.28545v1
+  page_url: https://arxiv.org/abs/2612.28545v1
+  is_pdf: true
+- title: 'Forecast Information: A Practitioner''s Guide to Incorporating AI Predictions Into Empirical Measurement'
+  authors: Ryan Kessler, Dmitry Taubinsky
+  category: statistics
+  subtopic: Statistics & Probability
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-12-01'
+  description: Evaluating product changes using A/B tests, conjoint analyses, and quasi-experiments is time-consuming, expensive,
+    and often still leaves a meaningful margin for error. We develop a statistical framework for using auxiliary forecasts,
+    such as those…
+  url: https://arxiv.org/pdf/2612.02894v1
+  page_url: https://arxiv.org/abs/2612.02894v1
+  is_pdf: true
+- title: 'fastC-GC and fastC-GC*: Efficient RCCP-Guided Graph Estimation for Time Series'
+  authors: S. A. Adedayo
+  category: econometrics
+  subtopic: Time Series Econometrics
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-10-27'
+  description: We introduce fastC-GC and fastC-GC$^*$, computationally efficient methods for time-series graph estimation
+    using the two-test rule motivated by Reichenbach's common cause principle (RCCP) and the conditioning sets of causalised
+    Granger causality…
+  url: https://arxiv.org/pdf/2610.37883v1
+  page_url: https://arxiv.org/abs/2610.37883v1
+  is_pdf: true
+- title: Introduction to gravity model for beginners
+  authors: Luigi Capoani
+  category: international-economics
+  subtopic: International Trade & Finance
+  level: Beginner
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-06-08'
+  description: This paper provides a didactic and beginner friendly review of the gravity model and its conceptual translation
+    from classical physics into international economics. After a brief introduction, it begins by establishing the structural
+    and…
+  url: https://arxiv.org/pdf/2606.10070v1
+  page_url: https://arxiv.org/abs/2606.10070v1
+  is_pdf: true
+- title: A Practical Guide to Instrumental Variables Methods with Heterogeneous Treatment Effects
+  authors: Tymon Słoczyński, Liyang Sun, S. Derya Uysal
+  category: econometrics
+  subtopic: Microeconometrics
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-05-14'
+  description: Instrumental variables (IV) methods are central to applied microeconomics. While classical approaches assume
+    linear models with constant effects, recent literature has shifted toward the local average treatment effect (LATE) framework
+    to…
+  url: https://arxiv.org/pdf/2605.15115v3
+  page_url: https://arxiv.org/abs/2605.15115v3
+  is_pdf: true
+- title: Covariate Balancing and Riesz Regression Should Be Guided by the Neyman Orthogonal Score in Debiased Machine Learning
+  authors: Masahiro Kato
+  category: econometrics
+  subtopic: Open Access
+  level: PhD / Research
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-05-07'
+  description: This position paper argues that, in debiased machine learning, balancing functions should be derived from the
+    Neyman orthogonal score, not chosen only as functions of covariates. Covariate balancing is effective when the regression
+    error entering…
+  url: https://arxiv.org/pdf/2605.06386v1
+  page_url: https://arxiv.org/abs/2605.06386v1
+  is_pdf: true
+- title: An econometrician's guide to optimal transport
+  authors: Alfred Galichon, Marc Henry
+  category: econometrics
+  subtopic: Core Econometrics
+  level: PhD / Research
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2026
+  date_added: '2026-12-31'
+  published_date: '2026-04-05'
+  description: We propose an overview of optimal transport theory and its applications to econometric methodology. This review
+    is specifically designed for practitioners, be they econometric theorists or applied econometricians. The review of applications
+    of…
+  url: https://arxiv.org/pdf/2604.04227v2
+  page_url: https://arxiv.org/abs/2604.04227v2
+  is_pdf: true
+- title: Principles of Finance
+  authors: Julie Dahlquist, Rainford Knight, Alan Adams
+  category: financial-economics
+  subtopic: Open Access
+  level: Beginner
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2026
+  date_added: '2026-12-31'
+  description: Designed to meet the scope and sequence of your course, Principles of Finance 2e provides a strong foundation
+    in financial applications using an innovative use-case approach to explore their role in business decision-making. An
+    array of financial calculator…
+  url: https://open.umn.edu/opentextbooks/textbooks/principles-of-finance
+  page_url: https://open.umn.edu/opentextbooks/textbooks/principles-of-finance
+  is_pdf: false
+- title: A Gentle Introduction to Conformal Time Series Forecasting
+  authors: M. Stocker, W. Małgorzewicz, M. Fontana, S. Ben Taieb
+  category: econometrics
+  subtopic: Time Series Econometrics
+  level: Beginner
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2025
+  date_added: '2026-12-31'
+  published_date: '2025-11-17'
+  description: Conformal prediction is a powerful post-hoc framework for uncertainty quantification that provides distribution-free
+    coverage guarantees. However, these guarantees crucially rely on the assumption of exchangeability. This assumption is…
+  url: https://arxiv.org/pdf/2511.13608v1
+  page_url: https://arxiv.org/abs/2511.13608v1
+  is_pdf: true
+- title: A statistician's guide to weak-instrument-robust inference in instrumental variables regression with illustrations
+    in Python
+  authors: Malte Londschien
+  category: econometrics
+  subtopic: Microeconometrics
+  level: PhD / Research
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2025
+  date_added: '2026-12-31'
+  published_date: '2025-08-17'
+  description: We provide an overview of results relating to estimation and weak-instrument-robust inference in instrumental
+    variables regression. Methods are implemented in the ivmodels software package for Python, which we use to illustrate
+    results.
+  url: https://arxiv.org/pdf/2508.12474v1
+  page_url: https://arxiv.org/abs/2508.12474v1
+  is_pdf: true
+- title: Regression Discontinuity Approaches to Evaluate Threshold-Guided Interventions in Observational Studies
+  authors: Matias D. Cattaneo, Rocio Titiunik
+  category: econometrics
+  subtopic: Microeconometrics
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2025
+  date_added: '2026-12-31'
+  published_date: '2025-08-05'
+  description: This article provides an introduction to the Regression Discontinuity (RD) design, and its application to empirical
+    research in the medical sciences. While the main focus of this article is on causal interpretation, key concepts of estimation
+    and…
+  url: https://arxiv.org/pdf/2508.03878v2
+  page_url: https://arxiv.org/abs/2508.03878v2
+  is_pdf: true
+- title: 'Testing for multiple change-points in macroeconometrics: an empirical guide and recent developments'
+  authors: Otilia Boldea, Alastair R. Hall
+  category: econometrics
+  subtopic: Core Econometrics
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2025
+  date_added: '2026-12-31'
+  published_date: '2025-07-29'
+  description: 'We review recent developments in detecting and estimating multiple change-points in time series models with
+    exogenous and endogenous regressors, panel data models, and factor models. This review differs from others in multiple
+    ways: (1) it focuses…'
+  url: https://arxiv.org/pdf/2507.22204v1
+  page_url: https://arxiv.org/abs/2507.22204v1
+  is_pdf: true
+- title: 'Interactive, Grouped and Non-separable Fixed Effects: A Practitioner''s Guide to the New Panel Data Econometrics'
+  authors: Jan Ditzen, Yiannis Karavias
+  category: econometrics
+  subtopic: Panel Econometrics
+  level: Undergraduate
+  source: arXiv Open PDF
+  institution: arXiv.org
+  year: 2025
+  date_added: '2026-12-31'
+  published_date: '2025-07-25'
+  description: The past 20 years have brought fundamental advances in modeling unobserved heterogeneity in panel data. Interactive
+    Fixed Effects (IFE) proved to be a foundational framework, generalizing the standard one-way and two-way fixed effects
+    models by…
+  url: https://arxiv.org/pdf/2507.19099v2
+  page_url: https://arxiv.org/abs/2507.19099v2
+  is_pdf: true
+- title: 'The London Consensus: Economic Principles for the 21st Century'
+  authors: Tim Besley, Irene Bucelli, Andrés Velasco
+  category: managerial-economics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2025
+  date_added: '2026-12-31'
+  description: A generation ago, the so-called Washington Consensus laid out a series of dos and don’ts for policymakers around
+    the world. Today, that vision is recognised as having fallen short in a number of ways – particularly in its neglect of
+    the social and…
+  url: https://open.umn.edu/opentextbooks/textbooks/the-london-consensus-economic-principles-for-the-21st-century
+  page_url: https://open.umn.edu/opentextbooks/textbooks/the-london-consensus-economic-principles-for-the-21st-century
+  is_pdf: false
+- title: 'Allocation, Distribution, and Policy: Notes, Problems, and Solutions in Microeconomics'
+  authors: Samuel Bowles, Weikai Chen
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2025
+  date_added: '2026-12-31'
+  description: Microeconomics has been transformed in recent decades by the increasing use of game theory, behavioral economics,
+    evolutionary modeling, network economics, mechanism design and attention to limited competition and asymmetric information.
+    Bowles and Chen…
+  url: https://open.umn.edu/opentextbooks/textbooks/allocation-distribution-and-policy-notes-problems-and-solutions-in-microeconomics
+  page_url: https://open.umn.edu/opentextbooks/textbooks/allocation-distribution-and-policy-notes-problems-and-solutions-in-microeconomics
+  is_pdf: false
+- title: Fundamentals of Finance
+  authors: Annette Nguyen
+  category: financial-economics
+  subtopic: Finance & Markets
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2024
+  date_added: '2026-12-31'
+  description: This textbook is designed to serve as an additional resource for the course "Fundamentals of Finance." It provides
+    an introduction to the field of finance, encompassing a broad range of key topics. These include the time value of money,
+    bond and equity…
+  url: https://open.umn.edu/opentextbooks/textbooks/fundamentals-of-finance
+  page_url: https://open.umn.edu/opentextbooks/textbooks/fundamentals-of-finance
+  is_pdf: false
+- title: Case Studies in Finance
+  authors: Hoa Nguyen
+  category: financial-economics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2024
+  date_added: '2026-12-31'
+  description: This book contains three cases on Capital Structure Management and Cost of Capital.
+  url: https://open.umn.edu/opentextbooks/textbooks/case-studies-in-finance
+  page_url: https://open.umn.edu/opentextbooks/textbooks/case-studies-in-finance
+  is_pdf: false
+- title: Business Finance
+  authors: Sagarika Mishra, Hoa Nguyen
+  category: financial-economics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2023
+  date_added: '2026-12-31'
+  description: Developed for an international cohort, this text is designed to explain business finance concepts in an easily
+    understood manner without overwhelming students with too much content.
+  url: https://open.umn.edu/opentextbooks/textbooks/business-finance
+  page_url: https://open.umn.edu/opentextbooks/textbooks/business-finance
+  is_pdf: false
+- title: Intermediate Microeconomics — University of Saskatchewan Edition
+  authors: Joel Bruneau, Clinton Mahoney
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2022
+  date_added: '2026-12-31'
+  description: Intermediate Microeconomics is a comprehensive microeconomic theory text that uses real world policy questions
+    to motivate and illustrate the material in each chapter. Intermediate Microeconomics is an approachable yet rigorous textbook
+    that covers the…
+  url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomics-subtitleuniversity-of-saskatchewan-edition
+  page_url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomics-subtitleuniversity-of-saskatchewan-edition
+  is_pdf: false
+- title: 'Advanced Macroeconomics: An Easy Guide'
+  authors: Filipe Campante, Federico Sturzenegger, Andrés Velasco
+  category: macroeconomics
+  subtopic: Macroeconomics
+  level: PhD / Research
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2021
+  date_added: '2026-12-31'
+  description: Macroeconomic policy is one of the most important policy domains, and the tools of macroeconomics are among
+    the most valuable for policy makers. Yet there has been, up to now, a wide gulf between the level at which macroeconomics
+    is taught at the…
+  url: https://open.umn.edu/opentextbooks/textbooks/advanced-macroeconomics-an-easy-guide
+  page_url: https://open.umn.edu/opentextbooks/textbooks/advanced-macroeconomics-an-easy-guide
+  is_pdf: false
+- title: Intermediate Microeconomics with Microsoft Excel
+  authors: Humberto Barreto
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2020
+  date_added: '2026-12-31'
+  description: This book is based on the idea that there is a particular framework used by economists to interpret observed
+    reality. This framework has been called the economic way of thinking, the economic approach, and the method of economics.
+    This book is different from…
+  url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomicswith-microsoft-excel-2nd-edition-barreto
+  page_url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomicswith-microsoft-excel-2nd-edition-barreto
+  is_pdf: false
+- title: Intermediate Microeconomics
+  authors: Patrick Emerson
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2019
+  date_added: '2026-12-31'
+  description: Intermediate Microeconomics is a comprehensive microeconomic theory text that uses real world policy questions
+    to motivate and illustrate the material in each chapter. Intermediate Microeconomics is an approachable yet rigorous textbook
+    that covers the…
+  url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomics
+  page_url: https://open.umn.edu/opentextbooks/textbooks/intermediate-microeconomics
+  is_pdf: false
+- title: The Economics of Food and Agricultural Markets
+  authors: Andrew Barkley
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2016
+  date_added: '2026-12-31'
+  description: The Second Edition of Economics of Food and Agricultural Markets (2019) is written for applied intermediate
+    microeconomics courses. The book showcases the power of economic principles to explain and predict issues and current
+    events in the food,…
+  url: https://open.umn.edu/opentextbooks/textbooks/the-economics-of-food-and-agricultural-markets
+  page_url: https://open.umn.edu/opentextbooks/textbooks/the-economics-of-food-and-agricultural-markets
+  is_pdf: false
+- title: 'Principles of Microeconomics: Scarcity and Social Provisioning'
+  authors: Erik Dean, Justin Elardo, Mitch Green, Benjamin Wilson
+  category: microeconomics
+  subtopic: Microeconomics
+  level: Beginner
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2016
+  date_added: '2026-12-31'
+  description: 'Principles of Microeconomics: Scarcity and Social Provisioning takes a pluralistic approach to the standard
+    topics of an introductory microeconomics course. The text builds on the chiefly neoclassical material of the OpenStax
+    Principles of Economics text,…'
+  url: https://open.umn.edu/opentextbooks/textbooks/principles-of-microeconomics-scarcity-and-social-provisioning
+  page_url: https://open.umn.edu/opentextbooks/textbooks/principles-of-microeconomics-scarcity-and-social-provisioning
+  is_pdf: false
+- title: 'Think Stats: Probability and Statistics for Programmers'
+  authors: Allen Downey
+  category: statistics
+  subtopic: Statistics & Probability
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2014
+  date_added: '2026-12-31'
+  description: Think Stats is an introduction to Probability and Statistics for Python programmers. Think Stats emphasizes
+    simple techniques you can use to explore real data sets and answer interesting questions. The book presents a case study
+    using data from the National…
+  url: https://open.umn.edu/opentextbooks/textbooks/think-stats-probability-and-statistics-for-programmers
+  page_url: https://open.umn.edu/opentextbooks/textbooks/think-stats-probability-and-statistics-for-programmers
+  is_pdf: false
+- title: Principles of Business Statistics
+  authors: Mihai Nica
+  category: statistics
+  subtopic: Statistics & Probability
+  level: Beginner
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2013
+  date_added: '2026-12-31'
+  description: You are probably asking yourself the question, "When and where will I use statistics?". If you read any newspaper
+    or watch television, or use the Internet, you will see statistical information. There are statistics about crime, sports,
+    education, politics,…
+  url: https://open.umn.edu/opentextbooks/textbooks/principles-of-business-statistics
+  page_url: https://open.umn.edu/opentextbooks/textbooks/principles-of-business-statistics
+  is_pdf: false
+- title: Boundless Economics
+  authors: Open Textbook Library
+  category: macroeconomics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2013
+  date_added: '2026-12-31'
+  description: This catalog contains educational content originally curated by Boundless. In collaboration with the Boundless
+    team, Lumen Learning imported these OER courses to the Lumen Platform, to ensure they remain freely available to the education
+    community after…
+  url: https://open.umn.edu/opentextbooks/textbooks/boundless-economics
+  page_url: https://open.umn.edu/opentextbooks/textbooks/boundless-economics
+  is_pdf: false
+- title: 'Macroeconomics: Theory through Applications'
+  authors: Russell Cooper, Andrew John
+  category: macroeconomics
+  subtopic: Macroeconomics
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2012
+  date_added: '2026-12-31'
+  description: 'Russell Cooper and Andrew John have written an economics text aimed directly at students from its very inception.
+    You''re thinking, ”Yeah, sure. I''ve heard that before.“ This textbook, Macroeconomics: Theory Through Applications, centers
+    around student needs…'
+  url: https://www.saylor.org/site/textbooks/Macroeconomics%20-%20Theory%20through%20Application.pdf
+  page_url: https://open.umn.edu/opentextbooks/textbooks/macroeconomics-theory-through-applications
+  is_pdf: true
+- title: Economics – Theory Through Applications
+  authors: Russell Cooper, Andrew John
+  category: microeconomics
+  subtopic: Open Access
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2012
+  date_added: '2026-12-31'
+  description: 'Russell Cooper and Andrew John have written an economics text aimed directly at students from its very inception.
+    You''re thinking, ”Yeah, sure. I''ve heard that before.“ This textbook, Economics: Theory Through Applications, centers
+    around student needs and…'
+  url: https://www.saylor.org/site/textbooks/Economics%20-%20Theory%20Through%20Applications.pdf
+  page_url: https://open.umn.edu/opentextbooks/textbooks/economics-theory-through-applications
+  is_pdf: true
+- title: Collaborative Statistics
+  authors: Barbara Illowsky, Susan Dean
+  category: statistics
+  subtopic: Statistics & Probability
+  level: Undergraduate
+  source: Open Textbook Library
+  institution: Open Textbook Library
+  year: 2012
+  date_added: '2026-12-31'
+  description: Collaborative Statistics was written by Barbara Illowsky and Susan Dean, faculty members at De Anza Collegein
+    Cupertino, California. The textbook was developed over several years and has been used in regularand honors-level classroom
+    settings and in distance…
+  url: https://open.umn.edu/opentextbooks/textbooks/collaborative-statistics
+  page_url: https://open.umn.edu/opentextbooks/textbooks/collaborative-statistics
+  is_pdf: false

@@ -246,27 +246,27 @@ modules:
     description: "Seeing linear algebra at work in real mathematical problems."
     lessons:
 
-      - number: 38
+      - number: 39
         title: "Graphs and Networks"
         url: "/linear-algebra/graphs-and-networks/"
         description: "Using matrices to represent networks."
 
-      - number: 39
+      - number: 40
         title: "Markov Matrices"
         url: "/linear-algebra/markov-matrices/"
         description: "Linear algebra and long-run probabilities."
 
-      - number: 40
+      - number: 41
         title: "Differential Equations and Eigenvalues"
         url: "/linear-algebra/differential-equations/"
         description: "Using eigenvalues to understand dynamic systems."
 
-      - number: 41
+      - number: 42
         title: "Fourier Ideas"
         url: "/linear-algebra/fourier/"
         description: "Decomposing complicated signals into simpler components."
 
-      - number: 42
+      - number: 43
         title: "Putting It All Together"
         url: "/linear-algebra/course-review/"
         description: "Connecting the major ideas of linear algebra."

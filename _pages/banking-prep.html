@@ -1,0 +1,1113 @@
+---
+title: "NRB & Banking Preparation Repository"
+permalink: /banking-prep/
+layout: default
+---
+
+<style>
+.banking-prep-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 50px 28px 85px;
+  color: #1e293b;
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+
+.bp-eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #0f766e;
+  margin-bottom: 10px;
+}
+
+.bp-title {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -1.4px;
+  color: #0f172a;
+  margin: 0 0 16px;
+}
+
+.bp-subtitle {
+  max-width: 820px;
+  font-size: 17.5px;
+  line-height: 1.62;
+  color: #475569;
+  margin: 0 0 24px;
+}
+
+.bp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 32px;
+}
+
+.bp-stat {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.bp-stat strong {
+  color: #0f172a;
+}
+
+.bp-stat-verified {
+  background: #ecfdf5;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.bp-stat-verified strong {
+  color: #14532d;
+}
+
+/* =====================================================
+   SEARCH & FILTER TOOLBAR
+   ===================================================== */
+
+.bp-toolbar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  margin-bottom: 30px;
+}
+
+.bp-search-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.bp-search-wrap {
+  position: relative;
+}
+
+.bp-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.bp-search {
+  width: 100%;
+  padding: 11px 38px 11px 38px;
+  font-size: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #0f172a;
+  background: #f8fafc;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bp-search:focus {
+  border-color: #0f172a;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.bp-clear-search {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  padding: 4px 6px;
+}
+
+.bp-clear-search.visible {
+  display: block;
+}
+
+.bp-select {
+  padding: 11px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  cursor: pointer;
+  outline: none;
+  max-width: 210px;
+}
+
+.bp-select:focus {
+  border-color: #0f172a;
+  background: #ffffff;
+}
+
+/* Category Pills */
+.bp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.bp-pill {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bp-pill:hover {
+  border-color: #0f172a;
+  color: #0f172a;
+}
+
+.bp-pill.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.bp-pill .bp-count {
+  font-size: 11px;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.bp-pill.active .bp-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* Verification Filter Row */
+.bp-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.bp-verify-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #86efac;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bp-verify-toggle:hover {
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+
+.bp-verify-toggle.active {
+  background: #16a34a;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.bp-sublabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+  margin-left: 4px;
+}
+
+.bp-quick-author {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.bp-quick-author:hover {
+  background: #dbeafe;
+}
+
+.bp-quick-author.active {
+  background: #1d4ed8;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.bp-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.bp-reset {
+  border: none;
+  background: transparent;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.bp-reset:hover {
+  color: #0f172a;
+}
+
+/* =====================================================
+   CATEGORIES & CARDS
+   ===================================================== */
+
+.bp-category {
+  margin-bottom: 48px;
+}
+
+.bp-category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 2px solid #0f172a;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.bp-category-title {
+  margin: 0;
+  font-size: 25px;
+  letter-spacing: -0.4px;
+  color: #0f172a;
+}
+
+.bp-category-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.bp-category-desc {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  color: #475569;
+  line-height: 1.55;
+}
+
+.bp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.bp-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+
+.bp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  border-color: #cbd5e1;
+}
+
+.bp-card.is-verified {
+  border-color: #86efac;
+  box-shadow: 0 1px 6px rgba(22, 163, 74, 0.08);
+}
+
+.bp-card.is-verified:hover {
+  border-color: #22c55e;
+}
+
+.bp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 11px;
+}
+
+.bp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 6px;
+  line-height: 1.25;
+}
+
+/* Verification badges */
+.bp-badge-verified {
+  background: #16a34a;
+  color: #ffffff;
+  border: 1px solid #15803d;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  font-size: 11.5px;
+}
+
+.bp-badge-verified svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.bp-badge-pending {
+  background: #f8fafc;
+  color: #94a3b8;
+  border: 1px dashed #cbd5e1;
+  text-transform: none;
+  font-weight: 600;
+}
+
+/* Type badges */
+.bp-type-official { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.bp-type-law      { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.bp-type-syllabus { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+.bp-type-blog     { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.bp-type-research { background: #f5f3ff; color: #5b21b6; border: 1px solid #ddd6fe; }
+.bp-type-wp       { background: #f0f9ff; color: #075985; border: 1px solid #bae6fd; }
+.bp-type-book     { background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; }
+
+/* Level badges */
+.bp-level-beginner   { background: #dcfce7; color: #166534; }
+.bp-level-assistant  { background: #dbeafe; color: #1e40af; }
+.bp-level-officer    { background: #e0e7ff; color: #3730a3; }
+.bp-level-commercial { background: #fef3c7; color: #92400e; }
+.bp-level-advanced   { background: #f3e8ff; color: #6b21a8; }
+
+.bp-badge-subtopic {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.bp-card-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.32;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.bp-card-meta {
+  margin: 0 0 11px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.bp-card-meta strong {
+  color: #1e293b;
+}
+
+.bp-card-desc {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.56;
+  color: #334155;
+  flex-grow: 1;
+}
+
+.bp-avail {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+  background: #f8fafc;
+  border-left: 3px solid #cbd5e1;
+  padding: 8px 10px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 14px;
+}
+
+.bp-avail.is-free {
+  background: #f0fdf4;
+  border-left-color: #16a34a;
+  color: #14532d;
+}
+
+.bp-avail strong {
+  color: inherit;
+}
+
+.bp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: all 0.14s ease;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.bp-btn-primary {
+  background: #0f172a;
+  color: #ffffff !important;
+}
+.bp-btn-primary:hover { background: #1e293b; }
+
+.bp-btn-slides {
+  background: #eff6ff;
+  color: #1d4ed8 !important;
+  border-color: #bfdbfe;
+}
+.bp-btn-slides:hover { background: #dbeafe; }
+
+.bp-btn-nepal {
+  background: #fff1f2;
+  color: #be123c !important;
+  border-color: #fecdd3;
+}
+.bp-btn-nepal:hover { background: #ffe4e6; }
+
+.bp-btn-secondary {
+  background: #f1f5f9;
+  color: #334155 !important;
+  border-color: #cbd5e1;
+}
+.bp-btn-secondary:hover { background: #e2e8f0; color: #0f172a !important; }
+
+/* =====================================================
+   EMPTY STATE & GUIDE
+   ===================================================== */
+
+.bp-empty {
+  display: none;
+  text-align: center;
+  padding: 56px 24px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  margin-bottom: 40px;
+}
+
+.bp-empty.visible {
+  display: block;
+}
+
+.bp-empty h3 {
+  margin: 0 0 8px;
+  color: #0f172a;
+  font-size: 20px;
+}
+
+.bp-empty p {
+  margin: 0 0 18px;
+  color: #64748b;
+}
+
+.bp-guide {
+  margin-top: 48px;
+  padding: 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.bp-guide h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  color: #0f172a;
+}
+
+.bp-guide p {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.bp-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.bp-guide-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 15px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.bp-guide-card strong {
+  display: block;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.bp-guide-card a {
+  display: inline-block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: #0f766e;
+  text-decoration: none;
+}
+.bp-guide-card a:hover { text-decoration: underline; }
+
+.bp-footnote {
+  margin-top: 26px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #64748b;
+}
+
+.bp-hidden {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .bp-search-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bp-search-wrap {
+    grid-column: 1 / -1;
+  }
+  .bp-select {
+    max-width: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .banking-prep-page {
+    padding: 34px 16px 64px;
+  }
+  .bp-grid {
+    grid-template-columns: 1fr;
+  }
+  .bp-search-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+{% assign total_items = 0 %}
+{% assign free_items = 0 %}
+{% assign verified_items = 0 %}
+{% assign blog_items = 0 %}
+{% assign research_items = 0 %}
+{% for cat in site.data.banking_prep.categories %}
+  {% for item in cat.items %}
+    {% assign total_items = total_items | plus: 1 %}
+    {% if item.availability == "free" %}
+      {% assign free_items = free_items | plus: 1 %}
+    {% endif %}
+    {% if item.verified == true %}
+      {% assign verified_items = verified_items | plus: 1 %}
+    {% endif %}
+    {% if item.type == "Blog Post / Author" %}
+      {% assign blog_items = blog_items | plus: 1 %}
+    {% endif %}
+    {% if item.type == "Research Article" or item.type == "Working Paper" %}
+      {% assign research_items = research_items | plus: 1 %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+
+<div class="banking-prep-page">
+
+  <div class="bp-eyebrow">Nepal Rastra Bank · RBB · NBL · ADBL · Commercial Banks</div>
+  <h1 class="bp-title">{{ site.data.banking_prep.title }}</h1>
+  <p class="bp-subtitle">{{ site.data.banking_prep.description }}</p>
+
+  <div class="bp-stats">
+    <div class="bp-stat"><strong>{{ total_items }}</strong> Total Resources</div>
+    <div class="bp-stat"><strong>{{ free_items }}</strong> Free Online</div>
+    <div class="bp-stat"><strong>{{ research_items }}</strong> Papers &amp; Working Papers</div>
+    <div class="bp-stat"><strong>{{ blog_items }}</strong> Blogs &amp; Authors</div>
+    <div class="bp-stat bp-stat-verified"><strong>✓ {{ verified_items }}</strong> Verified by Rohan</div>
+  </div>
+
+  <!-- SEARCH & FILTER TOOLBAR -->
+  <div class="bp-toolbar" role="search" aria-label="Search and filter banking preparation resources">
+    <div class="bp-search-row">
+      <div class="bp-search-wrap">
+        <span class="bp-search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="bpSearchInput"
+          class="bp-search"
+          placeholder="Search title, author, act, NRB topic, journal, or bank (press /)"
+          autocomplete="off"
+          aria-label="Search banking preparation resources">
+        <button type="button" id="bpClearSearch" class="bp-clear-search" aria-label="Clear search">&times;</button>
+      </div>
+
+      <select id="bpLevelFilter" class="bp-select" aria-label="Filter by exam level">
+        <option value="all">All Exam Levels</option>
+        <option value="Beginner">Beginner</option>
+        <option value="NRB Assistant (4th)">NRB Assistant (4th)</option>
+        <option value="NRB Officer (6th)">NRB Officer (6th)</option>
+        <option value="Commercial Bank">Commercial Bank</option>
+        <option value="Advanced / Research">Advanced / Research</option>
+      </select>
+
+      <select id="bpTypeFilter" class="bp-select" aria-label="Filter by resource type">
+        <option value="all">All Types</option>
+        <option value="Official Report / Policy">Official Report / Policy</option>
+        <option value="Act / Law / Directive">Act / Law / Directive</option>
+        <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
+        <option value="Blog Post / Author">Blog Post / Author</option>
+        <option value="Research Article">Research Article</option>
+        <option value="Working Paper">Working Paper</option>
+        <option value="Free PDF / Open Book">Free PDF / Open Book</option>
+        <option value="Classic Textbook">Classic Textbook</option>
+      </select>
+
+      <select id="bpAvailFilter" class="bp-select" aria-label="Filter by access">
+        <option value="all">Free &amp; Paid</option>
+        <option value="free">Free Only</option>
+        <option value="paid">Print / Paid</option>
+      </select>
+    </div>
+
+    <div class="bp-pills" id="bpCategoryPills" role="tablist" aria-label="Filter by category">
+      <button type="button" class="bp-pill active" data-category="all">
+        All Sections <span class="bp-count">{{ total_items }}</span>
+      </button>
+      {% for cat in site.data.banking_prep.categories %}
+      <button type="button" class="bp-pill" data-category="{{ cat.id }}">
+        {{ cat.name }} <span class="bp-count">{{ cat.items.size }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="bp-filter-row" aria-label="Verification and quick filters">
+      <button type="button" id="bpVerifiedToggle" class="bp-verify-toggle" aria-pressed="false">
+        ✓ Verified by Rohan only ({{ verified_items }})
+      </button>
+      <span class="bp-sublabel">Quick Filter:</span>
+      <button type="button" class="bp-quick-author" data-quick-query="Rohan Byanjankar">By Rohan Byanjankar</button>
+      <button type="button" class="bp-quick-author" data-quick-query="Monetary Policy">Monetary Policy</button>
+      <button type="button" class="bp-quick-author" data-quick-query="Remittance">Remittances</button>
+      <button type="button" class="bp-quick-author" data-quick-query="Inflation">Inflation</button>
+      <button type="button" class="bp-quick-author" data-quick-query="BAFIA">BAFIA &amp; Acts</button>
+    </div>
+
+    <div class="bp-status-bar">
+      <span id="bpResultCount">Showing <strong>{{ total_items }}</strong> of {{ total_items }} resources</span>
+      <button type="button" id="bpResetBtn" class="bp-reset">Reset all filters</button>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div id="bpEmptyState" class="bp-empty">
+    <h3>No matching banking prep resources found</h3>
+    <p>Try a different keyword, author name, or turn off one of the active filters.</p>
+    <button type="button" class="bp-btn bp-btn-primary" id="bpEmptyResetBtn">Show all {{ total_items }} resources</button>
+  </div>
+
+  <!-- CATEGORY SECTIONS -->
+  {% for cat in site.data.banking_prep.categories %}
+  <section class="bp-category" data-category-section="{{ cat.id }}" id="{{ cat.id }}">
+    <div class="bp-category-header">
+      <h2 class="bp-category-title">{{ cat.name }}</h2>
+      <span class="bp-category-count" data-section-count="{{ cat.id }}">{{ cat.items.size }} items</span>
+    </div>
+    <p class="bp-category-desc">{{ cat.description }}</p>
+
+    <div class="bp-grid">
+      {% for item in cat.items %}
+        {% assign type_class = "bp-type-book" %}
+        {% if item.type == "Official Report / Policy" %}
+          {% assign type_class = "bp-type-official" %}
+        {% elsif item.type == "Act / Law / Directive" %}
+          {% assign type_class = "bp-type-law" %}
+        {% elsif item.type == "Syllabus / Exam Portal" %}
+          {% assign type_class = "bp-type-syllabus" %}
+        {% elsif item.type == "Blog Post / Author" %}
+          {% assign type_class = "bp-type-blog" %}
+        {% elsif item.type == "Research Article" %}
+          {% assign type_class = "bp-type-research" %}
+        {% elsif item.type == "Working Paper" %}
+          {% assign type_class = "bp-type-wp" %}
+        {% elsif item.type == "Free PDF / Open Book" %}
+          {% assign type_class = "bp-type-official" %}
+        {% endif %}
+
+        {% assign level_class = "bp-level-officer" %}
+        {% if item.level == "Beginner" %}
+          {% assign level_class = "bp-level-beginner" %}
+        {% elsif item.level == "NRB Assistant (4th)" %}
+          {% assign level_class = "bp-level-assistant" %}
+        {% elsif item.level == "NRB Officer (6th)" %}
+          {% assign level_class = "bp-level-officer" %}
+        {% elsif item.level == "Commercial Bank" %}
+          {% assign level_class = "bp-level-commercial" %}
+        {% elsif item.level == "Advanced / Research" %}
+          {% assign level_class = "bp-level-advanced" %}
+        {% endif %}
+
+      <article
+        class="bp-card {% if item.verified == true %}is-verified{% endif %}"
+        data-category="{{ cat.id }}"
+        data-level="{{ item.level | escape }}"
+        data-type="{{ item.type | escape }}"
+        data-availability="{{ item.availability | escape }}"
+        data-verified="{% if item.verified == true %}true{% else %}false{% endif %}"
+        data-search="{{ item.title | append: ' ' | append: item.authors | append: ' ' | append: item.institution | append: ' ' | append: item.subtopic | append: ' ' | append: cat.name | append: ' ' | append: item.level | append: ' ' | append: item.type | append: ' ' | append: item.description | downcase | escape }}">
+
+        <div class="bp-badges">
+          {% if item.verified == true %}
+          <span class="bp-badge bp-badge-verified" title="Verified by {{ item.verified_by | default: 'Rohan' }}{% if item.verified_date and item.verified_date != '' %} on {{ item.verified_date }}{% endif %}">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Verified by {{ item.verified_by | default: "Rohan" }}
+          </span>
+          {% else %}
+          <span class="bp-badge bp-badge-pending" title="Pending admin review in Banking Prep Admin">Pending review</span>
+          {% endif %}
+          <span class="bp-badge {{ type_class }}">{{ item.type }}</span>
+          <span class="bp-badge {{ level_class }}">{{ item.level }}</span>
+          {% if item.subtopic %}
+          <span class="bp-badge bp-badge-subtopic">{{ item.subtopic }}</span>
+          {% endif %}
+        </div>
+
+        <h3 class="bp-card-title">{{ item.title }}</h3>
+        <p class="bp-card-meta">
+          <strong>{{ item.authors }}</strong>
+          {% if item.institution %} · {{ item.institution }}{% endif %}
+        </p>
+
+        <p class="bp-card-desc">{{ item.description }}</p>
+
+        <div class="bp-avail {% if item.availability == 'free' %}is-free{% endif %}">
+          <strong>{% if item.availability == 'free' %}Access:{% else %}Availability (Nepal / Online):{% endif %}</strong>
+          {{ item.nepal_availability }}
+        </div>
+
+        <div class="bp-links">
+          {% for link in item.links %}
+            {% assign btn_class = "bp-btn-secondary" %}
+            {% if link.style == "primary" %}
+              {% assign btn_class = "bp-btn-primary" %}
+            {% elsif link.style == "slides" %}
+              {% assign btn_class = "bp-btn-slides" %}
+            {% elsif link.style == "nepal" %}
+              {% assign btn_class = "bp-btn-nepal" %}
+            {% endif %}
+
+            {% assign is_external = false %}
+            {% if link.url contains "http://" or link.url contains "https://" %}
+              {% assign is_external = true %}
+            {% endif %}
+
+          <a
+            href="{% if is_external %}{{ link.url }}{% else %}{{ link.url | relative_url }}{% endif %}"
+            class="bp-btn {{ btn_class }}"
+            {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}>
+            {{ link.label }}{% if is_external %} ↗{% else %} →{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <!-- STUDY STRATEGY GUIDE -->
+  <section class="bp-guide">
+    <h2>Recommended Study Sequence for NRB &amp; Nepalese Banking Exams</h2>
+    <p>
+      Whether you are targeting NRB Assistant Director (Officer 6th), Assistant (4th), RBB, NBL, ADBL, or private commercial banks, pair primary legal/policy documents with conceptual blog explainers and empirical Nepali research papers.
+    </p>
+    <div class="bp-guide-grid">
+      <div class="bp-guide-card">
+        <strong>1. Start with Official NRB Documents</strong>
+        Read the latest Monetary Policy, First Quarterly Review, Current Macroeconomic Situation, and Financial Stability Report directly from NRB.
+        <a href="https://www.nrb.org.np/category/monetary-policy/" target="_blank" rel="noopener noreferrer">Open NRB Monetary Policy ↗</a>
+      </div>
+      <div class="bp-guide-card">
+        <strong>2. Master the Core Banking Acts</strong>
+        Prioritize NRB Act 2058, BAFIA 2073, NRB Unified Directives, Banking Offence &amp; Punishment Act 2064 (incl. 2082 amendment), and AML/CFT Act 2064.
+        <a href="https://lawcommission.gov.np/content/12211/12211-nepal-rastra-bank-act-2058/" target="_blank" rel="noopener noreferrer">Read NRB Act 2058 ↗</a>
+      </div>
+      <div class="bp-guide-card">
+        <strong>3. Build Economic Intuition &amp; Math</strong>
+        Use the analytical essays in this hub plus the free <a href="{{ '/linear-algebra/' | relative_url }}" style="margin-top:0;display:inline;">Linear Algebra</a> course and <a href="{{ '/economics-books/' | relative_url }}" style="margin-top:0;display:inline;">Economics Books</a> library for Macro, Monetary, and Econometrics.
+      </div>
+    </div>
+  </section>
+
+  <p class="bp-footnote">
+    <strong>Verification &amp; open-access policy:</strong> Only legitimate official publications, author-hosted articles, open-access journals, university PDFs, and publisher/bookstore pages are linked here — never pirated copies of copyrighted textbooks. Items displaying the green <strong>✓ Verified by Rohan</strong> tick have been reviewed by the site administrator.
+    · <a href="{{ '/banking-prep-admin/' | relative_url }}" style="color:#64748b;text-decoration:underline;">Manage &amp; Verify (Admin)</a>
+  </p>
+
+</div>
+
+<script>
+(function () {
+  var searchInput = document.getElementById("bpSearchInput");
+  var clearSearchBtn = document.getElementById("bpClearSearch");
+  var levelFilter = document.getElementById("bpLevelFilter");
+  var typeFilter = document.getElementById("bpTypeFilter");
+  var availFilter = document.getElementById("bpAvailFilter");
+  var verifiedToggle = document.getElementById("bpVerifiedToggle");
+  var categoryPills = document.querySelectorAll("#bpCategoryPills .bp-pill");
+  var quickAuthorBtns = document.querySelectorAll(".bp-quick-author");
+  var sections = document.querySelectorAll("[data-category-section]");
+  var cards = document.querySelectorAll(".bp-card");
+  var resultCount = document.getElementById("bpResultCount");
+  var emptyState = document.getElementById("bpEmptyState");
+  var resetBtn = document.getElementById("bpResetBtn");
+  var emptyResetBtn = document.getElementById("bpEmptyResetBtn");
+
+  var state = {
+    query: "",
+    category: "all",
+    level: "all",
+    type: "all",
+    availability: "all",
+    verifiedOnly: false
+  };
+
+  var totalCount = cards.length;
+
+  function syncQuickButtons() {
+    var qNorm = state.query.trim().toLowerCase();
+    quickAuthorBtns.forEach(function (btn) {
+      var bq = (btn.getAttribute("data-quick-query") || "").trim().toLowerCase();
+      btn.classList.toggle("active", qNorm !== "" && qNorm === bq);
+    });
+  }
+
+  function applyFilters() {
+    var q = state.query.trim().toLowerCase();
+    var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    var visibleTotal = 0;
+
+    if (clearSearchBtn) {
+      clearSearchBtn.classList.toggle("visible", q.length > 0);
+    }
+
+    if (verifiedToggle) {
+      verifiedToggle.classList.toggle("active", state.verifiedOnly);
+      verifiedToggle.setAttribute("aria-pressed", state.verifiedOnly ? "true" : "false");
+    }
+
+    syncQuickButtons();
+
+    var sectionCounts = {};
+
+    cards.forEach(function (card) {
+      var cat = card.getAttribute("data-category");
+      var lvl = card.getAttribute("data-level");
+      var typ = card.getAttribute("data-type");
+      var avl = card.getAttribute("data-availability");
+      var isVer = card.getAttribute("data-verified") === "true";
+      var haystack = card.getAttribute("data-search") || "";
+
+      var matchCat = state.category === "all" || cat === state.category;
+      var matchLvl = state.level === "all" || lvl === state.level;
+      var matchTyp = state.type === "all" || typ === state.type;
+      var matchAvl = state.availability === "all" || avl === state.availability;
+      var matchVer = !state.verifiedOnly || isVer;
+      var matchQuery = true;
+
+      for (var i = 0; i < terms.length; i++) {
+        if (haystack.indexOf(terms[i]) === -1) {
+          matchQuery = false;
+          break;
+        }
+      }
+
+      var show = matchCat && matchLvl && matchTyp && matchAvl && matchVer && matchQuery;
+      card.classList.toggle("bp-hidden", !show);
+
+      if (show) {
+        visibleTotal++;
+        sectionCounts[cat] = (sectionCounts[cat] || 0) + 1;
+      }
+    });
+
+    sections.forEach(function (sec) {
+      var secId = sec.getAttribute("data-category-section");
+      var count = sectionCounts[secId] || 0;
+      sec.classList.toggle("bp-hidden", count === 0);
+      var countEl = sec.querySelector("[data-section-count]");
+      if (countEl) {
+        countEl.textContent = count + (count === 1 ? " item" : " items");
+      }
+    });
+
+    if (resultCount) {
+      resultCount.innerHTML =
+        "Showing <strong>" + visibleTotal + "</strong> of " + totalCount + " resources";
+    }
+
+    if (emptyState) {
+      emptyState.classList.toggle("visible", visibleTotal === 0);
+    }
+  }
+
+  function resetFilters() {
+    state.query = "";
+    state.category = "all";
+    state.level = "all";
+    state.type = "all";
+    state.availability = "all";
+    state.verifiedOnly = false;
+
+    searchInput.value = "";
+    levelFilter.value = "all";
+    typeFilter.value = "all";
+    availFilter.value = "all";
+
+    categoryPills.forEach(function (p) {
+      p.classList.toggle("active", p.getAttribute("data-category") === "all");
+    });
+
+    applyFilters();
+  }
+
+  searchInput.addEventListener("input", function () {
+    state.query = searchInput.value;
+    applyFilters();
+  });
+
+  clearSearchBtn.addEventListener("click", function () {
+    searchInput.value = "";
+    state.query = "";
+    applyFilters();
+    searchInput.focus();
+  });
+
+  levelFilter.addEventListener("change", function () {
+    state.level = levelFilter.value;
+    applyFilters();
+  });
+
+  typeFilter.addEventListener("change", function () {
+    state.type = typeFilter.value;
+    applyFilters();
+  });
+
+  availFilter.addEventListener("change", function () {
+    state.availability = availFilter.value;
+    applyFilters();
+  });
+
+  if (verifiedToggle) {
+    verifiedToggle.addEventListener("click", function () {
+      state.verifiedOnly = !state.verifiedOnly;
+      applyFilters();
+    });
+  }
+
+  quickAuthorBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var targetQ = btn.getAttribute("data-quick-query") || "";
+      if (state.query.trim().toLowerCase() === targetQ.trim().toLowerCase()) {
+        state.query = "";
+        searchInput.value = "";
+      } else {
+        state.query = targetQ;
+        searchInput.value = targetQ;
+      }
+      applyFilters();
+    });
+  });
+
+  categoryPills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      state.category = pill.getAttribute("data-category");
+      categoryPills.forEach(function (p) {
+        p.classList.toggle("active", p === pill);
+      });
+      applyFilters();
+    });
+  });
+
+  resetBtn.addEventListener("click", resetFilters);
+  emptyResetBtn.addEventListener("click", resetFilters);
+
+  document.addEventListener("keydown", function (e) {
+    if (
+      e.key === "/" &&
+      document.activeElement !== searchInput &&
+      !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
+    ) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  applyFilters();
+})();
+</script>

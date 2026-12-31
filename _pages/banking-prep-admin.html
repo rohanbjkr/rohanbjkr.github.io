@@ -1,0 +1,1887 @@
+---
+layout: null
+title: "Banking Prep Admin"
+permalink: /banking-prep-admin/
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Banking Prep Admin | {{ site.title | default: "Rohan Byanjankar" }}</title>
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-ink: #166534;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-ink: #92400e;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-ink: #991b1b;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+      --blue-ink: #1e40af;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--ink);
+      color: #ffffff;
+      border-bottom: 1px solid #1e293b;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      background: #134e4a;
+      color: #99f6e4;
+      border: 1px solid #115e59;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+    }
+    .status-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+    .status-pill.connected .dot { background: #22c55e; }
+    .status-pill.connected { color: #dcfce7; border-color: #166534; background: #052e16; }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 7px; font-size: 11.5px; border-radius: 6px; }
+    .btn-dark { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    .btn-dark:hover:not(:disabled) { background: #334155; }
+    .btn-accent { background: var(--accent); color: #ffffff; }
+    .btn-accent:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-green { background: var(--green); color: #ffffff; }
+    .btn-green:hover:not(:disabled) { background: #15803d; }
+    .btn-ghost { background: #ffffff; color: var(--ink-2); border-color: var(--border-strong); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); border-color: #94a3b8; }
+    .btn-danger { background: var(--red-bg); color: var(--red-ink); border-color: #fecaca; }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+    .btn-verify-off {
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-weight: 700;
+    }
+    .btn-verify-off:hover:not(:disabled) {
+      background: #f0fdf4;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .btn-verify-on {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #15803d;
+      font-weight: 700;
+    }
+    .btn-verify-on:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    /* ================= LAYOUT ================= */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 22px 64px;
+    }
+
+    .notice {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .notice-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .notice-warn { background: var(--amber-bg); border: 1px solid #fde68a; color: var(--amber-ink); }
+    .notice-dirty {
+      background: #fefce8;
+      border: 1px solid #facc15;
+      color: #713f12;
+      font-weight: 600;
+    }
+
+    /* ================= STATS ================= */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease;
+    }
+    .stat-card:hover { border-color: #94a3b8; transform: translateY(-1px); }
+    .stat-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+    .stat-value { font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.2; margin-top: 2px; }
+    .stat-card.is-green { border-color: #86efac; background: #f0fdf4; }
+    .stat-card.is-green .stat-value { color: var(--green-ink); }
+    .stat-card.is-amber { border-color: #fde68a; background: #fffbeb; }
+    .stat-card.is-amber .stat-value { color: var(--amber-ink); }
+
+    /* ================= TABS ================= */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--accent); }
+    .tab-badge {
+      background: var(--border);
+      color: var(--ink-2);
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .tab-btn.active .tab-badge { background: var(--accent); color: #ffffff; }
+
+    /* ================= PANEL / TOOLBAR ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .toolbar {
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .input, .select, .textarea {
+      padding: 8px 11px;
+      font-size: 13.5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .search-box { flex: 1 1 260px; min-width: 220px; }
+    .textarea { width: 100%; min-height: 82px; resize: vertical; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip.active-green { background: var(--green-bg); border-color: var(--green); color: var(--green-ink); }
+    .chip.active-amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-ink); }
+
+    /* ================= TABLE ================= */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      text-align: left;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: #f8fafc; }
+    tbody tr.row-verified { background: #f7fef9; }
+    tbody tr.row-verified:hover { background: #eefcf2; }
+
+    .item-title { font-weight: 800; color: var(--ink); font-size: 13.5px; margin-bottom: 2px; }
+    .item-sub { font-size: 12px; color: var(--muted); }
+    .verified-meta { font-size: 11px; color: var(--green-ink); margin-top: 4px; font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 0 4px 4px 0;
+      white-space: nowrap;
+    }
+    .badge-cat { background: #f1f5f9; color: #334155; }
+    .badge-type { background: var(--blue-bg); color: var(--blue-ink); }
+    .badge-free { background: var(--green-bg); color: var(--green-ink); }
+    .badge-paid { background: var(--amber-bg); color: var(--amber-ink); }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--ink-2);
+      margin: 0 4px 4px 0;
+    }
+    .link-chip.is-pdf { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .link-chip button {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+      padding: 0 0 0 2px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .link-chip button:hover { color: var(--red); }
+
+    .action-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-sm { max-width: 520px; }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; color: var(--ink); }
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .modal-body { padding: 18px 20px; }
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .form-hint { font-size: 11.5px; color: var(--muted); }
+
+    .links-editor { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+    .link-editor-row {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr 0.9fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset-btn {
+      padding: 4px 9px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: #e2e8f0; }
+
+    /* ================= YAML & LOG ================= */
+    .yaml-pre {
+      margin: 0;
+      padding: 16px;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      max-height: 520px;
+      overflow: auto;
+      border-radius: 0 0 10px 10px;
+    }
+    .log-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+    .log-list li {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      display: flex;
+      gap: 10px;
+    }
+    .log-ts { color: var(--muted); font-family: monospace; flex-shrink: 0; }
+
+    /* ================= TOAST ================= */
+    .toast-wrap {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      max-width: 380px;
+    }
+    .toast.success { background: #166534; }
+    .toast.error { background: #991b1b; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .link-editor-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span>Banking Prep Admin</span>
+      <span class="brand-tag">✓ Verified by Rohan CMS</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="connStatus" class="status-pill"><span class="dot"></span><span id="connText">Local Preview Mode</span></span>
+      <a class="btn btn-dark btn-sm" href="{{ '/banking-prep/' | relative_url }}">← View Live Page</a>
+      <button type="button" class="btn btn-accent btn-sm" id="btnConnect">Connect GitHub</button>
+      <button type="button" class="btn btn-dark btn-sm hidden" id="btnReload">Reload</button>
+      <button type="button" class="btn btn-dark btn-sm hidden" id="btnDisconnect">Disconnect</button>
+      <button type="button" class="btn btn-green btn-sm" id="btnPublish">Save &amp; Publish</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div id="modeNotice" class="notice notice-info">
+      <div>
+        <strong>Local Preview Mode:</strong> Loaded from the latest site build of <code>_data/banking_prep.yml</code>. You can toggle <strong>✓ Verified by Rohan</strong>, add/edit resources, and export YAML right now — or click <strong>Connect GitHub</strong> with a fine-grained PAT to commit live straight to <code>master</code>.
+      </div>
+    </div>
+
+    <div id="dirtyBanner" class="notice notice-dirty hidden">
+      <span id="dirtyText">Unsaved changes</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnBannerRevert">Revert All</button>
+        <button type="button" class="btn btn-green btn-sm" id="btnBannerPublish">Publish Changes</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats-grid" aria-label="Catalog statistics">
+      <div class="stat-card" id="statTotal">
+        <div class="stat-label">Total Resources</div>
+        <div class="stat-value" id="numTotal">0</div>
+      </div>
+      <div class="stat-card is-green" id="statVerified">
+        <div class="stat-label">✓ Verified by Rohan</div>
+        <div class="stat-value" id="numVerified">0</div>
+      </div>
+      <div class="stat-card is-amber" id="statPending">
+        <div class="stat-label">Pending Review</div>
+        <div class="stat-value" id="numPending">0</div>
+      </div>
+      <div class="stat-card" id="statFree">
+        <div class="stat-label">Free Online</div>
+        <div class="stat-value" id="numFree">0</div>
+      </div>
+      <div class="stat-card" id="statBlogs">
+        <div class="stat-label">Blogs &amp; Authors</div>
+        <div class="stat-value" id="numBlogs">0</div>
+      </div>
+      <div class="stat-card" id="statResearch">
+        <div class="stat-label">Papers &amp; WPs</div>
+        <div class="stat-value" id="numResearch">0</div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <nav class="tabs" aria-label="Admin sections">
+      <button type="button" class="tab-btn active" data-tab="catalog">
+        Resources &amp; Verification <span class="tab-badge" id="tabBadgeCatalog">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="yaml">
+        YAML Preview, Import/Export &amp; Log <span class="tab-badge" id="tabBadgeChanges">0</span>
+      </button>
+    </nav>
+
+    <!-- ================= TAB 1: CATALOG ================= -->
+    <section id="tab-catalog" class="panel">
+      <div class="toolbar">
+        <input id="adminSearch" type="search" class="input search-box" placeholder="Search title, author, institution, topic, act (press /)">
+        <select id="adminCat" class="select"></select>
+        <select id="adminLevel" class="select">
+          <option value="all">All Exam Levels</option>
+          <option value="Beginner">Beginner</option>
+          <option value="NRB Assistant (4th)">NRB Assistant (4th)</option>
+          <option value="NRB Officer (6th)">NRB Officer (6th)</option>
+          <option value="Commercial Bank">Commercial Bank</option>
+          <option value="Advanced / Research">Advanced / Research</option>
+        </select>
+        <select id="adminType" class="select">
+          <option value="all">All Types</option>
+          <option value="Official Report / Policy">Official Report / Policy</option>
+          <option value="Act / Law / Directive">Act / Law / Directive</option>
+          <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
+          <option value="Blog Post / Author">Blog Post / Author</option>
+          <option value="Research Article">Research Article</option>
+          <option value="Working Paper">Working Paper</option>
+          <option value="Free PDF / Open Book">Free PDF / Open Book</option>
+          <option value="Classic Textbook">Classic Textbook</option>
+        </select>
+        <button type="button" class="btn btn-accent" id="btnAddItem">+ Add Resource</button>
+      </div>
+
+      <div class="chip-row">
+        <button type="button" class="chip" id="chipVerifiedOnly">✓ Verified Only</button>
+        <button type="button" class="chip" id="chipPendingOnly">Pending Review Only</button>
+        <button type="button" class="chip" id="chipByRohan">By Rohan Byanjankar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearFilters">Reset Filters</button>
+        <span style="flex:1;"></span>
+        <span id="visibleSummary" style="font-size:12px;color:var(--muted);font-weight:700;"></span>
+        <button type="button" class="btn btn-green btn-sm" id="btnVerifyAllVisible">✓ Verify All Visible</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnUnverifyAllVisible">Unverify Visible</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:140px;">Admin Tick</th>
+              <th style="min-width:250px;">Resource</th>
+              <th style="min-width:150px;">Category / Meta</th>
+              <th style="min-width:210px;">Links</th>
+              <th style="min-width:185px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="catalogTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: YAML & LOG ================= -->
+    <section id="tab-yaml" class="panel hidden">
+      <div class="toolbar">
+        <strong>_data/banking_prep.yml</strong>
+        <span style="flex:1;"></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCopyYaml">Copy YAML</button>
+        <button type="button" class="btn btn-accent btn-sm" id="btnDownloadYaml">Download banking_prep.yml</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+          Import YAML / JSON
+          <input type="file" id="importFile" accept=".yml,.yaml,.json" class="hidden">
+        </label>
+        <button type="button" class="btn btn-danger btn-sm" id="btnClearLog">Clear Log</button>
+      </div>
+      <div style="border-bottom:1px solid var(--border);background:#fff;">
+        <div style="padding:10px 16px;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:0.5px;">Session Change Log</div>
+        <ul id="changeLogList" class="log-list"></ul>
+      </div>
+      <pre id="yamlPreview" class="yaml-pre"></pre>
+    </section>
+
+  </main>
+
+  <!-- ================= MODAL: CONNECT GITHUB ================= -->
+  <div id="modalConnect" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Connect to GitHub</h3>
+        <button type="button" class="modal-close" data-close="modalConnect">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;font-size:13px;">
+          Enter a GitHub <strong>Fine-Grained Personal Access Token</strong> (with <code>Contents: Read and write</code> on <code>rohanbjkr.github.io</code>) to save your <strong>✓ Verified by Rohan</strong> ticks and edits directly to GitHub. Your token stays strictly inside your browser.
+        </p>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label for="ghOwner">Owner / Repository</label>
+            <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;">
+              <input id="ghOwner" class="input" value="rohanbjkr">
+              <input id="ghRepo" class="input" value="rohanbjkr.github.io">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="ghBranch">Target Branch</label>
+            <input id="ghBranch" class="input" value="master">
+          </div>
+          <div class="form-group">
+            <label for="ghToken">GitHub Personal Access Token</label>
+            <input id="ghToken" type="password" class="input" placeholder="github_pat_... or ghp_..." autocomplete="off">
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;cursor:pointer;">
+            <input type="checkbox" id="ghRemember">
+            Remember token in this browser's <code>localStorage</code> (otherwise cleared on tab close)
+          </label>
+        </div>
+        <details style="margin-top:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:12.5px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--ink);">How to create a token (30 seconds)</summary>
+          <ol style="margin:8px 0 0;padding-left:18px;line-height:1.55;">
+            <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → Fine-grained tokens ↗</a>.</li>
+            <li>Select <strong>Only select repositories</strong> → <code>rohanbjkr.github.io</code>.</li>
+            <li>Set <strong>Repository permissions → Contents</strong> to <strong>Read and write</strong>.</li>
+            <li>Generate, copy, and paste above.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="modalConnect">Cancel</button>
+        <button type="button" class="btn btn-accent" id="btnDoConnect">Verify &amp; Load Live Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: QUICK LINK PDF / URL ================= -->
+  <div id="modalQuickLink" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Attach PDF / Link to Resource</h3>
+        <button type="button" class="modal-close" data-close="modalQuickLink">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="qlName" style="font-weight:800;color:var(--ink);font-size:15px;margin-bottom:2px;"></div>
+        <div id="qlMeta" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;"></div>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label>Presets</label>
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-ql-preset="Free PDF|primary">Free PDF</button>
+            <button type="button" class="preset-btn" data-ql-preset="Read Article|primary">Read Article</button>
+            <button type="button" class="preset-btn" data-ql-preset="Official Report|primary">Official Report</button>
+            <button type="button" class="preset-btn" data-ql-preset="Slides / Notes|slides">Slides / Notes</button>
+            <button type="button" class="preset-btn" data-ql-preset="Daraz Nepal|nepal">Daraz Nepal</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="form-group">
+            <label for="qlUrl">URL *</label>
+            <input id="qlUrl" class="input" placeholder="https://...">
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label for="qlLabel">Button Label *</label>
+              <input id="qlLabel" class="input" value="Free PDF">
+            </div>
+            <div class="form-group">
+              <label for="qlStyle">Style</label>
+              <select id="qlStyle" class="select">
+                <option value="primary">Primary (Dark)</option>
+                <option value="slides">Blue</option>
+                <option value="nepal">Nepal Store (Red)</option>
+                <option value="secondary">Secondary (Gray)</option>
+              </select>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="qlPlaceFirst" checked>
+            Place as first (primary) button
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="qlAlsoVerify">
+            Also tick <strong>✓ Verified by Rohan</strong> on this resource
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="modalQuickLink">Cancel</button>
+        <button type="button" class="btn btn-ghost" id="qlTestUrl">Test URL ↗</button>
+        <button type="button" class="btn btn-green" id="btnSaveQuickLink">Attach Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD / EDIT RESOURCE ================= -->
+  <div id="modalItem" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalItemTitle">Edit Resource</h3>
+        <button type="button" class="modal-close" data-close="modalItem">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="fTitle">Title *</label>
+            <input id="fTitle" class="input" placeholder="e.g. Monetary Policy Transmission in Nepal">
+          </div>
+          <div class="form-group full">
+            <label for="fAuthors">Author(s) / Issuing Office *</label>
+            <input id="fAuthors" class="input" placeholder="e.g. Rohan Byanjankar or Nepal Rastra Bank">
+          </div>
+          <div class="form-group">
+            <label for="fCategory">Category *</label>
+            <select id="fCategory" class="select"></select>
+          </div>
+          <div class="form-group">
+            <label for="fSubtopic">Subtopic / Tag</label>
+            <input id="fSubtopic" class="input" placeholder="e.g. Monetary Policy, NRB Act & BAFIA">
+          </div>
+          <div class="form-group">
+            <label for="fLevel">Exam Level *</label>
+            <select id="fLevel" class="select">
+              <option value="Beginner">Beginner</option>
+              <option value="NRB Assistant (4th)">NRB Assistant (4th)</option>
+              <option value="NRB Officer (6th)">NRB Officer (6th)</option>
+              <option value="Commercial Bank">Commercial Bank</option>
+              <option value="Advanced / Research">Advanced / Research</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fType">Resource Type *</label>
+            <select id="fType" class="select">
+              <option value="Official Report / Policy">Official Report / Policy</option>
+              <option value="Act / Law / Directive">Act / Law / Directive</option>
+              <option value="Syllabus / Exam Portal">Syllabus / Exam Portal</option>
+              <option value="Blog Post / Author">Blog Post / Author</option>
+              <option value="Research Article">Research Article</option>
+              <option value="Working Paper">Working Paper</option>
+              <option value="Free PDF / Open Book">Free PDF / Open Book</option>
+              <option value="Classic Textbook">Classic Textbook</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fInstitution">Institution / Journal *</label>
+            <input id="fInstitution" class="input" placeholder="e.g. NRB Economic Review, Vol. 30(1)">
+          </div>
+          <div class="form-group">
+            <label for="fAvailability">Access *</label>
+            <select id="fAvailability" class="select">
+              <option value="free">free (Free Online / Open Access)</option>
+              <option value="paid">paid (Print / Commercial Textbook)</option>
+            </select>
+          </div>
+          <div class="form-group full" style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 12px;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#166534;cursor:pointer;">
+              <input type="checkbox" id="fVerified">
+              <strong>✓ Verified by Rohan</strong> — show green admin verification tick on the public Banking Prep page
+            </label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+              <input id="fVerifiedBy" class="input" placeholder="Verified by (default: Rohan)" value="Rohan">
+              <input id="fVerifiedDate" type="date" class="input">
+            </div>
+          </div>
+          <div class="form-group full">
+            <label for="fNepal">Access / Availability Note *</label>
+            <input id="fNepal" class="input" placeholder="e.g. Free official PDF on nrb.org.np.">
+          </div>
+          <div class="form-group full">
+            <label for="fDesc">Description *</label>
+            <textarea id="fDesc" class="textarea" placeholder="Concise explanation of why this helps NRB / banking exam candidates."></textarea>
+          </div>
+          <div class="form-group full">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label>Links *</label>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnAddLinkRow">+ Add Link</button>
+            </div>
+            <div id="linksEditor" class="links-editor"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="modalItem">Cancel</button>
+        <button type="button" class="btn btn-accent" id="btnSaveItem">Save Resource</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PUBLISH TO GITHUB ================= -->
+  <div id="modalPublish" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Save &amp; Publish Changes</h3>
+        <button type="button" class="modal-close" data-close="modalPublish">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="publishSummary" class="notice notice-info" style="margin-bottom:12px;"></div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="pubMessage">Commit Message</label>
+          <input id="pubMessage" class="input" value="Update Banking Prep catalog & verification ticks">
+        </div>
+        <div class="form-group">
+          <label for="pubMode">Publish Target</label>
+          <select id="pubMode" class="select">
+            <option value="direct">Commit directly to target branch (updates live site)</option>
+            <option value="branch">Create a new branch for review</option>
+          </select>
+        </div>
+        <div id="pubBranchWrap" class="form-group hidden" style="margin-top:10px;">
+          <label for="pubNewBranch">New Branch Name</label>
+          <input id="pubNewBranch" class="input" placeholder="verify-banking-prep-2026-12-31">
+        </div>
+        <p class="form-hint" style="margin-top:12px;">
+          Without a GitHub token, click <strong>Download YAML</strong> and replace <code>_data/banking_prep.yml</code> in your repo.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close="modalPublish">Cancel</button>
+        <button type="button" class="btn btn-ghost" id="btnPubDownload">Download YAML</button>
+        <button type="button" class="btn btn-green" id="btnDoPublish">Commit to GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- BUILD-TIME SEED DATA -->
+  <script id="seedData" type="application/json">{{ site.data.banking_prep | jsonify }}</script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var DATA_PATH = "_data/banking_prep.yml";
+    var STORAGE_KEY = "bp_admin_gh";
+    var DEFAULT_VERIFIER = "Rohan";
+
+    var gh = {
+      connected: false,
+      owner: "rohanbjkr",
+      repo: "rohanbjkr.github.io",
+      branch: "master",
+      token: "",
+      sha: null
+    };
+
+    var catalog = null;
+    var baselineYaml = "";
+    var dirty = false;
+    var changelog = [];
+
+    var filterState = {
+      tab: "catalog",
+      q: "",
+      cat: "all",
+      level: "all",
+      type: "all",
+      verifiedOnly: false,
+      pendingOnly: false
+    };
+
+    var editingRef = null;
+    var quickLinkRef = null;
+
+    /* ================= HELPERS ================= */
+    function el(id) { return document.getElementById(id); }
+
+    function todayIso() {
+      var d = new Date();
+      var m = String(d.getMonth() + 1).padStart(2, "0");
+      var day = String(d.getDate()).padStart(2, "0");
+      return d.getFullYear() + "-" + m + "-" + day;
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function isPdfUrl(url, label) {
+      var u = String(url || "").toLowerCase();
+      var l = String(label || "").toLowerCase();
+      return /\.pdf($|[?#])/.test(u) || /\/download\//.test(u) || /\bpdf\b/.test(l);
+    }
+
+    function isValidUrl(url) {
+      var u = String(url || "").trim();
+      return u.startsWith("https://") || u.startsWith("http://") || u.startsWith("/");
+    }
+
+    function toast(msg, kind) {
+      var wrap = el("toastWrap");
+      var d = document.createElement("div");
+      d.className = "toast" + (kind ? " " + kind : "");
+      d.textContent = msg;
+      wrap.appendChild(d);
+      setTimeout(function () {
+        d.style.opacity = "0";
+        d.style.transition = "opacity 0.25s ease";
+        setTimeout(function () { d.remove(); }, 280);
+      }, 3400);
+    }
+
+    function openModal(id) { el(id).classList.add("open"); }
+    function closeModal(id) { el(id).classList.remove("open"); }
+
+    function logChange(text) {
+      var ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      changelog.unshift({ ts: ts, text: text });
+      renderChangelog();
+    }
+
+    function toYaml(obj) {
+      return window.jsyaml.dump(obj, {
+        lineWidth: 120,
+        noRefs: true,
+        quotingType: '"',
+        forceQuotes: false
+      });
+    }
+
+    function utf8ToBase64(str) {
+      var bytes = new TextEncoder().encode(str);
+      var bin = "";
+      for (var i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      var bin = atob(b64.replace(/\s+/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    function downloadText(filename, text) {
+      var blob = new Blob([text], { type: "text/yaml;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function getCat(catId) {
+      return (catalog.categories || []).find(function (c) { return c.id === catId; }) || null;
+    }
+
+    function updateDirtyState() {
+      dirty = toYaml(catalog) !== baselineYaml;
+      el("dirtyBanner").classList.toggle("hidden", !dirty);
+      el("dirtyText").textContent = dirty
+        ? "Unsaved changes in _data/banking_prep.yml (" + changelog.length + " action" + (changelog.length === 1 ? "" : "s") + ")"
+        : "No unsaved changes";
+      el("tabBadgeChanges").textContent = String(changelog.length);
+      if (filterState.tab === "yaml") renderYamlPreview();
+    }
+
+    /* ================= SEED & GITHUB ================= */
+    function loadSeedData() {
+      try {
+        var raw = JSON.parse(el("seedData").textContent || "null");
+        catalog = raw && Array.isArray(raw.categories)
+          ? raw
+          : { title: "NRB & Banking Preparation Repository", description: "", categories: [] };
+      } catch (e) {
+        catalog = { title: "NRB & Banking Preparation Repository", description: "", categories: [] };
+      }
+      baselineYaml = toYaml(catalog);
+      dirty = false;
+      refreshAll();
+    }
+
+    function ghHeaders() {
+      return {
+        "Authorization": "Bearer " + gh.token,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+    }
+
+    async function ghFetchFile(path) {
+      var url = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" +
+        encodeURIComponent(gh.repo) + "/contents/" + path + "?ref=" + encodeURIComponent(gh.branch);
+      var res = await fetch(url, { headers: ghHeaders(), cache: "no-store" });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        var err = await res.json().catch(function () { return {}; });
+        throw new Error(err.message || "GitHub API HTTP " + res.status);
+      }
+      var data = await res.json();
+      return { sha: data.sha, text: base64ToUtf8(data.content || "") };
+    }
+
+    async function ghPutFile(path, content, sha, message, targetBranch) {
+      var url = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" +
+        encodeURIComponent(gh.repo) + "/contents/" + path;
+      var body = {
+        message: message,
+        content: utf8ToBase64(content),
+        branch: targetBranch
+      };
+      if (sha) body.sha = sha;
+      var res = await fetch(url, {
+        method: "PUT",
+        headers: Object.assign({ "Content-Type": "application/json" }, ghHeaders()),
+        body: JSON.stringify(body)
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok) {
+        var e = new Error(data.message || "GitHub write failed (HTTP " + res.status + ")");
+        e.status = res.status;
+        throw e;
+      }
+      return data;
+    }
+
+    async function ghCreateBranch(newBranchName) {
+      var refUrl = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" +
+        encodeURIComponent(gh.repo) + "/git/ref/heads/" + encodeURIComponent(gh.branch);
+      var r1 = await fetch(refUrl, { headers: ghHeaders() });
+      if (!r1.ok) throw new Error("Failed to read base branch SHA.");
+      var d1 = await r1.json();
+      var baseSha = d1.object && d1.object.sha;
+
+      var createUrl = "https://api.github.com/repos/" + encodeURIComponent(gh.owner) + "/" +
+        encodeURIComponent(gh.repo) + "/git/refs";
+      var r2 = await fetch(createUrl, {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, ghHeaders()),
+        body: JSON.stringify({ ref: "refs/heads/" + newBranchName, sha: baseSha })
+      });
+      if (!r2.ok) {
+        var err = await r2.json().catch(function () { return {}; });
+        throw new Error(err.message || "Could not create branch " + newBranchName);
+      }
+    }
+
+    async function connectGitHub(persist) {
+      el("btnDoConnect").disabled = true;
+      el("btnDoConnect").textContent = "Verifying…";
+      try {
+        var f = await ghFetchFile(DATA_PATH);
+        if (!f) throw new Error("Could not find " + DATA_PATH + " in " + gh.owner + "/" + gh.repo);
+        var parsed = window.jsyaml.load(f.text);
+        if (!parsed || !Array.isArray(parsed.categories)) {
+          throw new Error(DATA_PATH + " does not contain a valid categories list.");
+        }
+        catalog = parsed;
+        gh.sha = f.sha;
+        gh.connected = true;
+        baselineYaml = toYaml(catalog);
+        dirty = false;
+
+        try {
+          var payload = JSON.stringify({
+            owner: gh.owner, repo: gh.repo, branch: gh.branch, token: gh.token, remember: !!persist
+          });
+          if (persist) {
+            localStorage.setItem(STORAGE_KEY, payload);
+            sessionStorage.removeItem(STORAGE_KEY);
+          } else {
+            sessionStorage.setItem(STORAGE_KEY, payload);
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {}
+
+        updateConnectionUI();
+        refreshAll();
+        closeModal("modalConnect");
+        toast("Connected to " + gh.owner + "/" + gh.repo + " (" + gh.branch + ")", "success");
+      } catch (err) {
+        toast("Connection failed: " + err.message, "error");
+      } finally {
+        el("btnDoConnect").disabled = false;
+        el("btnDoConnect").textContent = "Verify & Load Live Data";
+      }
+    }
+
+    function updateConnectionUI() {
+      var pill = el("connStatus");
+      pill.classList.toggle("connected", gh.connected);
+      el("connText").textContent = gh.connected
+        ? gh.owner + "/" + gh.repo + " · " + gh.branch
+        : "Local Preview Mode";
+      el("btnConnect").classList.toggle("hidden", gh.connected);
+      el("btnReload").classList.toggle("hidden", !gh.connected);
+      el("btnDisconnect").classList.toggle("hidden", !gh.connected);
+      el("modeNotice").classList.toggle("hidden", gh.connected);
+    }
+
+    function tryRestoreSession() {
+      try {
+        var raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (saved && saved.token) {
+          gh.owner = saved.owner || gh.owner;
+          gh.repo = saved.repo || gh.repo;
+          gh.branch = saved.branch || gh.branch;
+          gh.token = saved.token;
+          el("ghOwner").value = gh.owner;
+          el("ghRepo").value = gh.repo;
+          el("ghBranch").value = gh.branch;
+          el("ghToken").value = gh.token;
+          el("ghRemember").checked = !!saved.remember;
+          connectGitHub(!!saved.remember);
+        }
+      } catch (e) {}
+    }
+
+    /* ================= FILTERING & RENDERING ================= */
+    function getFilteredRows() {
+      var q = filterState.q.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      var rows = [];
+
+      (catalog.categories || []).forEach(function (cat) {
+        if (filterState.cat !== "all" && cat.id !== filterState.cat) return;
+        (cat.items || []).forEach(function (item, idx) {
+          var isVer = item.verified === true;
+          if (filterState.level !== "all" && item.level !== filterState.level) return;
+          if (filterState.type !== "all" && item.type !== filterState.type) return;
+          if (filterState.verifiedOnly && !isVer) return;
+          if (filterState.pendingOnly && isVer) return;
+
+          if (terms.length > 0) {
+            var hay = [
+              item.title, item.authors, item.institution, item.subtopic,
+              cat.name, item.level, item.type, item.description
+            ].join(" ").toLowerCase();
+            var ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
+            if (!ok) return;
+          }
+
+          rows.push({ cat: cat, item: item, idx: idx });
+        });
+      });
+
+      return rows;
+    }
+
+    function populateCategorySelects() {
+      var cats = catalog.categories || [];
+      var currentAdmin = el("adminCat").value || "all";
+      el("adminCat").innerHTML = '<option value="all">All Categories</option>' +
+        cats.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
+        }).join("");
+      el("adminCat").value = currentAdmin;
+
+      el("fCategory").innerHTML = cats.map(function (c) {
+        return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
+      }).join("");
+    }
+
+    function renderStats() {
+      var total = 0, verified = 0, free = 0, blogs = 0, research = 0;
+      (catalog.categories || []).forEach(function (cat) {
+        (cat.items || []).forEach(function (it) {
+          total++;
+          if (it.verified === true) verified++;
+          if (it.availability === "free") free++;
+          if (it.type === "Blog Post / Author") blogs++;
+          if (it.type === "Research Article" || it.type === "Working Paper") research++;
+        });
+      });
+      el("numTotal").textContent = String(total);
+      el("numVerified").textContent = String(verified);
+      el("numPending").textContent = String(total - verified);
+      el("numFree").textContent = String(free);
+      el("numBlogs").textContent = String(blogs);
+      el("numResearch").textContent = String(research);
+      el("tabBadgeCatalog").textContent = String(total);
+    }
+
+    function renderTable() {
+      var rows = getFilteredRows();
+      el("visibleSummary").textContent = rows.length + " visible";
+      el("chipVerifiedOnly").classList.toggle("active-green", filterState.verifiedOnly);
+      el("chipPendingOnly").classList.toggle("active-amber", filterState.pendingOnly);
+
+      if (rows.length === 0) {
+        el("catalogTbody").innerHTML = '<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--muted);">No resources match the current filters.</td></tr>';
+        return;
+      }
+
+      var html = rows.map(function (r) {
+        var it = r.item;
+        var cat = r.cat;
+        var idx = r.idx;
+        var key = escapeHtml(cat.id) + "|" + idx;
+        var isVer = it.verified === true;
+
+        var verifyBtn = isVer
+          ? '<button type="button" class="btn btn-verify-on btn-sm" data-toggle-verify="' + key + '" title="Click to remove Verified tick">✓ Verified</button>' +
+            '<div class="verified-meta">by ' + escapeHtml(it.verified_by || DEFAULT_VERIFIER) + (it.verified_date ? ' · ' + escapeHtml(it.verified_date) : '') + '</div>'
+          : '<button type="button" class="btn btn-verify-off btn-sm" data-toggle-verify="' + key + '" title="Click to mark as Verified by Rohan">○ Mark Verified</button>';
+
+        var linksHtml = (it.links || []).map(function (lk, li) {
+          var pdfCls = isPdfUrl(lk.url, lk.label) ? " is-pdf" : "";
+          return '<span class="link-chip' + pdfCls + '">' +
+            '<a href="' + escapeHtml(lk.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(lk.label) + ' ↗</a>' +
+            '<button type="button" data-del-link="' + key + '|' + li + '" title="Remove link">&times;</button>' +
+          '</span>';
+        }).join("");
+
+        return '<tr class="' + (isVer ? 'row-verified' : '') + '">' +
+          '<td>' + verifyBtn + '</td>' +
+          '<td>' +
+            '<div class="item-title">' + escapeHtml(it.title) + '</div>' +
+            '<div class="item-sub"><strong>' + escapeHtml(it.authors) + '</strong>' + (it.institution ? ' · ' + escapeHtml(it.institution) : '') + '</div>' +
+          '</td>' +
+          '<td>' +
+            '<span class="badge badge-cat">' + escapeHtml(cat.name) + '</span>' +
+            '<span class="badge badge-type">' + escapeHtml(it.type) + '</span>' +
+            '<span class="badge badge-cat">' + escapeHtml(it.level) + '</span>' +
+            '<span class="badge ' + (it.availability === "free" ? "badge-free" : "badge-paid") + '">' + escapeHtml(it.availability) + '</span>' +
+          '</td>' +
+          '<td>' + linksHtml + '</td>' +
+          '<td><div class="action-stack">' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-quick="' + key + '">+ Link</button>' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-edit="' + key + '">Edit</button>' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-dup="' + key + '">Dup</button>' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-move="' + key + '|-1" title="Move up">↑</button>' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-move="' + key + '|1" title="Move down">↓</button>' +
+            '<button type="button" class="btn btn-danger btn-xs" data-del="' + key + '">Del</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join("");
+
+      el("catalogTbody").innerHTML = html;
+    }
+
+    function renderChangelog() {
+      if (changelog.length === 0) {
+        el("changeLogList").innerHTML = '<li style="color:var(--muted);">No changes yet in this session.</li>';
+        return;
+      }
+      el("changeLogList").innerHTML = changelog.slice(0, 60).map(function (c) {
+        return '<li><span class="log-ts">' + escapeHtml(c.ts) + '</span><span>' + escapeHtml(c.text) + '</span></li>';
+      }).join("");
+    }
+
+    function renderYamlPreview() {
+      el("yamlPreview").textContent = toYaml(catalog);
+    }
+
+    function refreshAll() {
+      populateCategorySelects();
+      renderStats();
+      renderTable();
+      renderChangelog();
+      updateDirtyState();
+    }
+
+    /* ================= MODALS LOGIC ================= */
+    function addLinkEditorRow(lk) {
+      var row = document.createElement("div");
+      row.className = "link-editor-row";
+      row.innerHTML =
+        '<input class="input" data-lk="label" placeholder="Label (e.g. Free PDF)" value="' + escapeHtml(lk.label || "") + '">' +
+        '<input class="input" data-lk="url" placeholder="https://..." value="' + escapeHtml(lk.url || "") + '">' +
+        '<select class="select" data-lk="style">' +
+          '<option value="primary"' + (lk.style === "primary" ? " selected" : "") + '>Primary</option>' +
+          '<option value="slides"' + (lk.style === "slides" ? " selected" : "") + '>Blue</option>' +
+          '<option value="nepal"' + (lk.style === "nepal" ? " selected" : "") + '>Nepal</option>' +
+          '<option value="secondary"' + (lk.style === "secondary" ? " selected" : "") + '>Secondary</option>' +
+        '</select>' +
+        '<button type="button" class="btn btn-danger btn-xs" data-rm-row>&times;</button>';
+      row.querySelector("[data-rm-row]").addEventListener("click", function () { row.remove(); });
+      el("linksEditor").appendChild(row);
+    }
+
+    function openItemModal(catId, idx) {
+      editingRef = catId && idx !== null ? { catId: catId, index: idx } : null;
+      el("linksEditor").innerHTML = "";
+      if (editingRef) {
+        var cat = getCat(catId);
+        var it = cat.items[idx];
+        el("modalItemTitle").textContent = "Edit Resource";
+        el("fTitle").value = it.title || "";
+        el("fAuthors").value = it.authors || "";
+        el("fCategory").value = cat.id;
+        el("fSubtopic").value = it.subtopic || "";
+        el("fLevel").value = it.level || "NRB Officer (6th)";
+        el("fType").value = it.type || "Blog Post / Author";
+        el("fInstitution").value = it.institution || "";
+        el("fAvailability").value = it.availability || "free";
+        el("fVerified").checked = it.verified === true;
+        el("fVerifiedBy").value = it.verified_by || DEFAULT_VERIFIER;
+        el("fVerifiedDate").value = it.verified_date || todayIso();
+        el("fNepal").value = it.nepal_availability || "";
+        el("fDesc").value = it.description || "";
+        (it.links || []).forEach(addLinkEditorRow);
+        if ((it.links || []).length === 0) addLinkEditorRow({ label: "", url: "", style: "primary" });
+      } else {
+        el("modalItemTitle").textContent = "Add New Resource";
+        el("fTitle").value = "";
+        el("fAuthors").value = "";
+        el("fCategory").value = filterState.cat !== "all" ? filterState.cat : (catalog.categories[0] ? catalog.categories[0].id : "");
+        el("fSubtopic").value = "";
+        el("fLevel").value = "NRB Officer (6th)";
+        el("fType").value = "Blog Post / Author";
+        el("fInstitution").value = "";
+        el("fAvailability").value = "free";
+        el("fVerified").checked = true;
+        el("fVerifiedBy").value = DEFAULT_VERIFIER;
+        el("fVerifiedDate").value = todayIso();
+        el("fNepal").value = "Free online.";
+        el("fDesc").value = "";
+        addLinkEditorRow({ label: "Read Online", url: "", style: "primary" });
+      }
+      openModal("modalItem");
+    }
+
+    function saveItemModal() {
+      var title = el("fTitle").value.trim();
+      var authors = el("fAuthors").value.trim();
+      var targetCatId = el("fCategory").value;
+      if (!title || !authors) {
+        toast("Title and Author(s) are required.", "error");
+        return;
+      }
+
+      var links = [];
+      el("linksEditor").querySelectorAll(".link-editor-row").forEach(function (row) {
+        var lbl = row.querySelector('[data-lk="label"]').value.trim();
+        var url = row.querySelector('[data-lk="url"]').value.trim();
+        var sty = row.querySelector('[data-lk="style"]').value;
+        if (lbl && url) {
+          if (!isValidUrl(url)) {
+            links = null;
+            return;
+          }
+          links.push({ label: lbl, url: url, style: sty });
+        }
+      });
+      if (links === null || links.length === 0) {
+        toast("Add at least one valid link starting with https://, http://, or /.", "error");
+        return;
+      }
+
+      var verified = el("fVerified").checked;
+      var newItem = {
+        title: title,
+        authors: authors,
+        type: el("fType").value,
+        level: el("fLevel").value,
+        subtopic: el("fSubtopic").value.trim(),
+        institution: el("fInstitution").value.trim(),
+        availability: el("fAvailability").value,
+        nepal_availability: el("fNepal").value.trim() || "Free online.",
+        description: el("fDesc").value.trim(),
+        verified: verified,
+        verified_by: verified ? (el("fVerifiedBy").value.trim() || DEFAULT_VERIFIER) : "",
+        verified_date: verified ? (el("fVerifiedDate").value || todayIso()) : "",
+        links: links
+      };
+
+      var destCat = getCat(targetCatId);
+      if (!destCat) { toast("Invalid category.", "error"); return; }
+
+      if (editingRef) {
+        var srcCat = getCat(editingRef.catId);
+        if (srcCat.id === destCat.id) {
+          srcCat.items[editingRef.index] = newItem;
+        } else {
+          srcCat.items.splice(editingRef.index, 1);
+          destCat.items.unshift(newItem);
+        }
+        logChange('Edited "' + title + '"' + (verified ? " [Verified]" : ""));
+        toast('Updated "' + title + '"', "success");
+      } else {
+        destCat.items.unshift(newItem);
+        logChange('Added "' + title + '" → ' + destCat.name);
+        toast('Added "' + title + '"', "success");
+      }
+
+      closeModal("modalItem");
+      refreshAll();
+    }
+
+    function openQuickLink(catId, idx) {
+      var cat = getCat(catId);
+      var it = cat.items[idx];
+      quickLinkRef = { catId: catId, index: idx };
+      el("qlName").textContent = it.title;
+      el("qlMeta").textContent = it.authors + " · " + cat.name;
+      el("qlUrl").value = "";
+      el("qlLabel").value = "Free PDF";
+      el("qlStyle").value = "primary";
+      el("qlPlaceFirst").checked = true;
+      el("qlAlsoVerify").checked = it.verified !== true;
+      openModal("modalQuickLink");
+    }
+
+    function saveQuickLink() {
+      if (!quickLinkRef) return;
+      var url = el("qlUrl").value.trim();
+      var label = el("qlLabel").value.trim();
+      if (!isValidUrl(url) || !label) {
+        toast("Enter a valid URL and button label.", "error");
+        return;
+      }
+      var cat = getCat(quickLinkRef.catId);
+      var it = cat.items[quickLinkRef.index];
+      var entry = { label: label, url: url, style: el("qlStyle").value };
+      it.links = it.links || [];
+      if (el("qlPlaceFirst").checked) it.links.unshift(entry);
+      else it.links.push(entry);
+
+      if (el("qlAlsoVerify").checked) {
+        it.verified = true;
+        it.verified_by = DEFAULT_VERIFIER;
+        it.verified_date = todayIso();
+      }
+      logChange('Attached "' + label + '" to "' + it.title + '"');
+      closeModal("modalQuickLink");
+      refreshAll();
+      toast('Linked "' + label + '"!', "success");
+    }
+
+    function openPublishModal() {
+      var verifiedCount = 0, totalCount = 0;
+      (catalog.categories || []).forEach(function (c) {
+        (c.items || []).forEach(function (it) {
+          totalCount++;
+          if (it.verified === true) verifiedCount++;
+        });
+      });
+      el("publishSummary").innerHTML = gh.connected
+        ? "Ready to commit <code>" + DATA_PATH + "</code> to <strong>" + escapeHtml(gh.owner + "/" + gh.repo) + "</strong> (" + totalCount + " items, <strong>" + verifiedCount + " Verified by Rohan</strong>)."
+        : "Currently in <strong>Local Preview Mode</strong>. Connect GitHub to commit directly, or click <strong>Download YAML</strong> below.";
+      el("btnDoPublish").disabled = !gh.connected;
+      el("pubNewBranch").value = "verify-banking-prep-" + todayIso();
+      openModal("modalPublish");
+    }
+
+    async function doPublish() {
+      if (!gh.connected) return;
+      var btn = el("btnDoPublish");
+      btn.disabled = true;
+      btn.textContent = "Committing…";
+      try {
+        var mode = el("pubMode").value;
+        var targetBranch = gh.branch;
+        if (mode === "branch") {
+          targetBranch = el("pubNewBranch").value.trim();
+          if (!targetBranch) throw new Error("Enter a new branch name.");
+          await ghCreateBranch(targetBranch);
+        }
+        var yamlOut = toYaml(catalog);
+        var msg = el("pubMessage").value.trim() || "Update Banking Prep catalog & verification ticks";
+        var res = await ghPutFile(DATA_PATH, yamlOut, gh.sha, msg, targetBranch);
+        if (targetBranch === gh.branch && res.content && res.content.sha) {
+          gh.sha = res.content.sha;
+          baselineYaml = yamlOut;
+          changelog = [];
+        }
+        closeModal("modalPublish");
+        refreshAll();
+        toast(mode === "branch"
+          ? "Committed to branch " + targetBranch + "!"
+          : "Published live to " + gh.branch + "! GitHub Pages rebuilds in ~1 min.", "success");
+      } catch (err) {
+        if (err.status === 409) {
+          toast("Remote file changed since load — click Reload to sync first.", "error");
+        } else {
+          toast("Publish failed: " + err.message, "error");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Commit to GitHub";
+      }
+    }
+
+    /* ================= EVENTS ================= */
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.addEventListener("click", function () { closeModal(btn.getAttribute("data-close")); });
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(function (bd) {
+      bd.addEventListener("click", function (e) { if (e.target === bd) bd.classList.remove("open"); });
+    });
+
+    el("btnConnect").addEventListener("click", function () { openModal("modalConnect"); });
+    el("btnReload").addEventListener("click", function () {
+      if (dirty && !confirm("Discard unsaved changes and reload from GitHub?")) return;
+      connectGitHub(el("ghRemember").checked);
+    });
+    el("btnDoConnect").addEventListener("click", function () {
+      gh.owner = el("ghOwner").value.trim();
+      gh.repo = el("ghRepo").value.trim();
+      gh.branch = el("ghBranch").value.trim() || "master";
+      gh.token = el("ghToken").value.trim();
+      if (!gh.token) { toast("Paste a GitHub Personal Access Token.", "error"); return; }
+      connectGitHub(el("ghRemember").checked);
+    });
+    el("btnDisconnect").addEventListener("click", function () {
+      gh.connected = false;
+      gh.token = "";
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      el("ghToken").value = "";
+      updateConnectionUI();
+      toast("Signed out & cleared token from browser.", "success");
+    });
+
+    el("btnPublish").addEventListener("click", openPublishModal);
+    el("btnBannerPublish").addEventListener("click", openPublishModal);
+    el("btnBannerRevert").addEventListener("click", function () {
+      if (!confirm("Discard all unsaved changes?")) return;
+      catalog = window.jsyaml.load(baselineYaml);
+      changelog = [];
+      refreshAll();
+      toast("Reverted all unsaved changes.");
+    });
+    el("pubMode").addEventListener("change", function () {
+      el("pubBranchWrap").classList.toggle("hidden", el("pubMode").value !== "branch");
+    });
+    el("btnDoPublish").addEventListener("click", doPublish);
+    el("btnPubDownload").addEventListener("click", function () {
+      downloadText("banking_prep.yml", toYaml(catalog));
+      toast("Downloaded banking_prep.yml", "success");
+    });
+
+    /* Tabs */
+    function switchTab(tabName) {
+      filterState.tab = tabName;
+      document.querySelectorAll(".tab-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-tab") === tabName);
+      });
+      el("tab-catalog").classList.toggle("hidden", tabName !== "catalog");
+      el("tab-yaml").classList.toggle("hidden", tabName !== "yaml");
+      if (tabName === "yaml") renderYamlPreview();
+    }
+    document.querySelectorAll(".tab-btn").forEach(function (b) {
+      b.addEventListener("click", function () { switchTab(b.getAttribute("data-tab")); });
+    });
+
+    /* Stat shortcuts */
+    el("statTotal").addEventListener("click", function () {
+      filterState.verifiedOnly = false; filterState.pendingOnly = false; filterState.type = "all";
+      el("adminType").value = "all"; switchTab("catalog"); renderTable();
+    });
+    el("statVerified").addEventListener("click", function () {
+      filterState.verifiedOnly = true; filterState.pendingOnly = false;
+      switchTab("catalog"); renderTable();
+    });
+    el("statPending").addEventListener("click", function () {
+      filterState.verifiedOnly = false; filterState.pendingOnly = true;
+      switchTab("catalog"); renderTable();
+    });
+    el("statBlogs").addEventListener("click", function () {
+      filterState.type = "Blog Post / Author"; el("adminType").value = "Blog Post / Author";
+      switchTab("catalog"); renderTable();
+    });
+    el("statResearch").addEventListener("click", function () {
+      filterState.cat = "working-papers-research"; el("adminCat").value = "working-papers-research";
+      switchTab("catalog"); renderTable();
+    });
+
+    /* Filters */
+    el("adminSearch").addEventListener("input", function () { filterState.q = this.value; renderTable(); });
+    el("adminCat").addEventListener("change", function () { filterState.cat = this.value; renderTable(); });
+    el("adminLevel").addEventListener("change", function () { filterState.level = this.value; renderTable(); });
+    el("adminType").addEventListener("change", function () { filterState.type = this.value; renderTable(); });
+
+    el("chipVerifiedOnly").addEventListener("click", function () {
+      filterState.verifiedOnly = !filterState.verifiedOnly;
+      if (filterState.verifiedOnly) filterState.pendingOnly = false;
+      renderTable();
+    });
+    el("chipPendingOnly").addEventListener("click", function () {
+      filterState.pendingOnly = !filterState.pendingOnly;
+      if (filterState.pendingOnly) filterState.verifiedOnly = false;
+      renderTable();
+    });
+    el("chipByRohan").addEventListener("click", function () {
+      filterState.q = "Rohan Byanjankar";
+      el("adminSearch").value = "Rohan Byanjankar";
+      renderTable();
+    });
+    el("btnClearFilters").addEventListener("click", function () {
+      filterState.q = ""; filterState.cat = "all"; filterState.level = "all";
+      filterState.type = "all"; filterState.verifiedOnly = false; filterState.pendingOnly = false;
+      el("adminSearch").value = ""; el("adminCat").value = "all";
+      el("adminLevel").value = "all"; el("adminType").value = "all";
+      renderTable();
+    });
+
+    /* Bulk Verification */
+    el("btnVerifyAllVisible").addEventListener("click", function () {
+      var rows = getFilteredRows();
+      if (rows.length === 0) return;
+      var changed = 0;
+      var today = todayIso();
+      rows.forEach(function (r) {
+        if (r.item.verified !== true) {
+          r.item.verified = true;
+          r.item.verified_by = DEFAULT_VERIFIER;
+          r.item.verified_date = today;
+          changed++;
+        }
+      });
+      if (changed > 0) {
+        logChange("Bulk-verified " + changed + " visible resource" + (changed === 1 ? "" : "s"));
+        refreshAll();
+        toast("✓ Verified " + changed + " resource" + (changed === 1 ? "" : "s") + " as Rohan!", "success");
+      } else {
+        toast("All visible resources are already verified.");
+      }
+    });
+
+    el("btnUnverifyAllVisible").addEventListener("click", function () {
+      var rows = getFilteredRows();
+      if (rows.length === 0) return;
+      if (!confirm("Remove Verified by Rohan tick from " + rows.length + " visible resource(s)?")) return;
+      var changed = 0;
+      rows.forEach(function (r) {
+        if (r.item.verified === true) {
+          r.item.verified = false;
+          r.item.verified_by = "";
+          r.item.verified_date = "";
+          changed++;
+        }
+      });
+      if (changed > 0) {
+        logChange("Unverified " + changed + " visible resource" + (changed === 1 ? "" : "s"));
+        refreshAll();
+        toast("Removed verification from " + changed + " resource" + (changed === 1 ? "" : "s") + ".");
+      }
+    });
+
+    /* Modal Triggers */
+    el("btnAddItem").addEventListener("click", function () { openItemModal(null, null); });
+    el("btnAddLinkRow").addEventListener("click", function () { addLinkEditorRow({ label: "", url: "", style: "primary" }); });
+    el("btnSaveItem").addEventListener("click", saveItemModal);
+
+    document.querySelectorAll("[data-ql-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var parts = btn.getAttribute("data-ql-preset").split("|");
+        el("qlLabel").value = parts[0];
+        el("qlStyle").value = parts[1];
+      });
+    });
+    el("qlTestUrl").addEventListener("click", function () {
+      var u = el("qlUrl").value.trim();
+      if (!isValidUrl(u)) { toast("Enter a valid URL first.", "error"); return; }
+      window.open(u, "_blank", "noopener");
+    });
+    el("btnSaveQuickLink").addEventListener("click", saveQuickLink);
+
+    /* Delegated Table Actions */
+    el("catalogTbody").addEventListener("click", function (e) {
+      var t = e.target.closest("button");
+      if (!t) return;
+
+      if (t.hasAttribute("data-toggle-verify")) {
+        var vp = t.getAttribute("data-toggle-verify").split("|");
+        var vcat = getCat(vp[0]);
+        var vit = vcat.items[parseInt(vp[1], 10)];
+        if (vit.verified === true) {
+          vit.verified = false;
+          vit.verified_by = "";
+          vit.verified_date = "";
+          logChange('Unverified "' + vit.title + '"');
+          toast('Removed tick from "' + vit.title + '"');
+        } else {
+          vit.verified = true;
+          vit.verified_by = DEFAULT_VERIFIER;
+          vit.verified_date = todayIso();
+          logChange('✓ Verified "' + vit.title + '"');
+          toast('✓ Verified "' + vit.title + '" by Rohan!', "success");
+        }
+        refreshAll();
+      } else if (t.hasAttribute("data-quick")) {
+        var qp = t.getAttribute("data-quick").split("|");
+        openQuickLink(qp[0], parseInt(qp[1], 10));
+      } else if (t.hasAttribute("data-edit")) {
+        var ep = t.getAttribute("data-edit").split("|");
+        openItemModal(ep[0], parseInt(ep[1], 10));
+      } else if (t.hasAttribute("data-dup")) {
+        var dp = t.getAttribute("data-dup").split("|");
+        var dcat = getCat(dp[0]);
+        var didx = parseInt(dp[1], 10);
+        var copy = deepClone(dcat.items[didx]);
+        copy.title = copy.title + " (Copy)";
+        copy.verified = false;
+        copy.verified_by = "";
+        copy.verified_date = "";
+        dcat.items.splice(didx + 1, 0, copy);
+        logChange('Duplicated "' + dcat.items[didx].title + '"');
+        refreshAll();
+        toast("Duplicated item — click Edit to customize.", "success");
+      } else if (t.hasAttribute("data-del")) {
+        var xp = t.getAttribute("data-del").split("|");
+        var xcat = getCat(xp[0]);
+        var xidx = parseInt(xp[1], 10);
+        var xtitle = xcat.items[xidx].title;
+        if (!confirm('Delete "' + xtitle + '"?')) return;
+        xcat.items.splice(xidx, 1);
+        logChange('Deleted "' + xtitle + '"');
+        refreshAll();
+        toast('Deleted "' + xtitle + '"');
+      } else if (t.hasAttribute("data-del-link")) {
+        var lp = t.getAttribute("data-del-link").split("|");
+        var lcat = getCat(lp[0]);
+        var lidx = parseInt(lp[1], 10);
+        var li = parseInt(lp[2], 10);
+        var rem = lcat.items[lidx].links[li];
+        if (!confirm('Remove link "' + rem.label + '"?')) return;
+        lcat.items[lidx].links.splice(li, 1);
+        logChange('Removed link "' + rem.label + '" from "' + lcat.items[lidx].title + '"');
+        refreshAll();
+      } else if (t.hasAttribute("data-move")) {
+        var mp = t.getAttribute("data-move").split("|");
+        var mcat = getCat(mp[0]);
+        var midx = parseInt(mp[1], 10);
+        var target = midx + parseInt(mp[2], 10);
+        if (target < 0 || target >= mcat.items.length) return;
+        var tmp = mcat.items[midx];
+        mcat.items[midx] = mcat.items[target];
+        mcat.items[target] = tmp;
+        logChange('Reordered "' + tmp.title + '"');
+        refreshAll();
+      }
+    });
+
+    /* YAML actions */
+    el("btnCopyYaml").addEventListener("click", function () {
+      navigator.clipboard.writeText(toYaml(catalog)).then(function () {
+        toast("Copied _data/banking_prep.yml!", "success");
+      }, function () {
+        toast("Clipboard blocked — use Download YAML.", "error");
+      });
+    });
+    el("btnDownloadYaml").addEventListener("click", function () {
+      downloadText("banking_prep.yml", toYaml(catalog));
+    });
+    el("btnClearLog").addEventListener("click", function () {
+      changelog = []; renderChangelog(); updateDirtyState();
+    });
+    el("importFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var parsed = f.name.endsWith(".json")
+            ? JSON.parse(reader.result)
+            : window.jsyaml.load(reader.result);
+          if (!parsed || !Array.isArray(parsed.categories)) {
+            throw new Error("Expected YAML/JSON with a 'categories' array.");
+          }
+          catalog = parsed;
+          logChange("Imported catalog from " + f.name);
+          refreshAll();
+          toast("Imported " + f.name + "!", "success");
+        } catch (err) {
+          toast("Import failed: " + err.message, "error");
+        }
+      };
+      reader.readAsText(f);
+      this.value = "";
+    });
+
+    /* Keyboard & unload protection */
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(function (m) { m.classList.remove("open"); });
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        openPublishModal();
+      } else if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        el("adminSearch").focus();
+      }
+    });
+
+    window.addEventListener("beforeunload", function (e) {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    /* ================= INIT ================= */
+    loadSeedData();
+    tryRestoreSession();
+  })();
+  </script>
+</body>
+</html>
